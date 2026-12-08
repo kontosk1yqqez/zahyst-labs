@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Захист CI/CD: лаби 1–5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#e9edf1);--mute:light-dark(#55606b,#9aa6b2);--line:light-dark(#e3e7eb,#25303a);--card:light-dark(#f5f7f9,#161d24);--y:#ffd84a;--yk:#101418;--ok:light-dark(#1d7a46,#5fd08f);--code:light-dark(#0f1720,#0b1016);--codeink:#e6edf3;--acc:light-dark(#2b5bd7,#8fb0ff)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 14px;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.08;margin:0 0 10px;font-weight:800;letter-spacing:-.015em}
+h3{font-size:20px;margin:34px 0 10px;font-weight:800}
+p{margin:0 0 12px;max-width:76ch}
+a{color:var(--acc)}
+.lead{font-size:19px;color:var(--mute);max-width:66ch}
+.slab{background:var(--y);color:var(--yk);padding:18px 22px;border-radius:6px;font-weight:600;max-width:860px}
+.slab code{background:rgba(16,20,24,.12);color:#101418}
+code{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;background:var(--card);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);white-space:nowrap}
+nav.top a{flex:none;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;padding:10px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+nav.top a:hover{background:var(--card)}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+.hero svg{width:100%;min-width:760px;height:auto;display:block;margin-top:22px}
+section.lab{border-top:1px solid var(--line)}
+.tag{display:inline-block;font-weight:800;font-size:14px;background:var(--ink);color:var(--bg);border-radius:4px;padding:2px 10px;margin-bottom:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px;align-items:start}
+dl.terms{margin:0;display:grid;gap:10px}
+dl.terms div{background:var(--card);border-radius:6px;padding:10px 14px}
+dl.terms dt{font-weight:800}
+dl.terms dd{margin:2px 0 0;color:var(--mute)}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s;display:grid;gap:14px}
+ol.steps>li{counter-increment:s;position:relative;padding-left:44px}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800;display:grid;place-items:center;font-size:14px}
+.cmd{position:relative;margin:8px 0 6px}
+.cmd pre{margin:0;background:var(--code);color:var(--codeink);border-radius:6px;padding:12px 76px 12px 14px;font:14px/1.55 "JetBrains Mono",monospace;overflow-x:auto}
+.cmd button{position:absolute;top:6px;right:6px;min-height:34px;padding:4px 10px;font:600 13px Manrope,sans-serif;border:1px solid #3a4652;background:#1b242d;color:#e6edf3;border-radius:5px;cursor:pointer}
+.mean{color:var(--mute);font-size:15px}
+.say{border-left:4px solid var(--y);background:var(--card);padding:12px 16px;border-radius:0 6px 6px 0;margin:8px 0;font-style:italic}
+.say::before{content:"Говорити: ";font-style:normal;font-weight:800}
+details.qa{border-bottom:1px solid var(--line);padding:4px 0}
+details.qa summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}
+details.qa div{padding:0 0 12px;color:var(--mute)}
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.gal figure{flex:0 0 min(86%,520px);scroll-snap-align:start;margin:0;background:var(--card);border-radius:8px;padding:10px}
+.gal img{width:100%;height:240px;object-fit:contain;background:#0b1016;border-radius:4px;cursor:zoom-in;display:block}
+.gal figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+.galnav{display:flex;gap:8px;margin:6px 0}
+.galnav button{min-height:44px;padding:8px 16px;font:700 15px Manrope,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer}
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog img{max-width:96vw;max-height:88vh;display:block;border-radius:6px}
+dialog p{color:#fff;margin:6px 0 0;max-width:none}
+dialog::backdrop{background:rgba(0,0,0,.85)}
+.warn{border:2px solid var(--y);border-radius:8px;padding:14px 18px;max-width:860px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:800}
+</style>
+</head>
+<body>
+
+<header class="band hero"><div class="wrap">
+<h1>Захист CI/CD: п'ять лаб — одна лінія від коду до бекапу</h1>
+<p class="lead">Усі п'ять лаб — один репозиторій <a href="https://github.com/kontosk1yqqez/lab1-items-api">kontosk1yqqez/lab1-items-api</a> (Items API), який ріс з кожною роботою. Кожна лаба — окрема «станція» на конвеєрі. Нижче: теорія простими словами, як запускати, що показати і що сказати, питання викладача і скріншоти з моїх звітів.</p>
+<div class="scroll"><svg viewBox="0 0 1180 230" role="img" aria-label="Конвеєр: Лаба 1 Azure DevOps, Лаба 2 GitHub Actions, Лаба 3 кластер Kubernetes і etcd, Лаба 4 Helm і PostgreSQL, Лаба 5 контролер бекапів">
+ <defs><linearGradient id="belt" x1="0" x2="1"><stop offset="0" stop-color="#ffd84a"/><stop offset="1" stop-color="#ffb800"/></linearGradient></defs>
+ <rect x="10" y="150" width="1160" height="18" rx="9" fill="url(#belt)"/>
+ <g font-family="Manrope,sans-serif" text-anchor="middle">
+  <g transform="translate(118,0)"><rect x="-92" y="40" width="184" height="96" rx="10" fill="#101418"/><rect x="-92" y="40" width="184" height="8" rx="4" fill="#2b5bd7"/><text y="80" fill="#fff" font-size="15" font-weight="800">Лаба 1</text><text y="104" fill="#ffd84a" font-size="14" font-weight="700">Azure DevOps</text><text y="124" fill="#9aa6b2" font-size="12">build → test → Hub</text><text y="200" fill="currentColor" font-size="13" font-weight="600">FastAPI + Docker</text></g>
+  <g transform="translate(354,0)"><rect x="-92" y="40" width="184" height="96" rx="10" fill="#101418"/><rect x="-92" y="40" width="184" height="8" rx="4" fill="#8f7aa8"/><text y="80" fill="#fff" font-size="15" font-weight="800">Лаба 2</text><text y="104" fill="#ffd84a" font-size="14" font-weight="700">GitHub Actions</text><text y="124" fill="#9aa6b2" font-size="12">reusable workflow</text><text y="200" fill="currentColor" font-size="13" font-weight="600">Secrets + артефакти</text></g>
+  <g transform="translate(590,0)"><rect x="-92" y="40" width="184" height="96" rx="10" fill="#101418"/><rect x="-92" y="40" width="184" height="8" rx="4" fill="#1d7a46"/><text y="80" fill="#fff" font-size="15" font-weight="800">Лаба 3</text><text y="104" fill="#ffd84a" font-size="14" font-weight="700">K8s 3+2 ноди</text><text y="124" fill="#9aa6b2" font-size="12">etcd, лідер, кворум</text><text y="200" fill="currentColor" font-size="13" font-weight="600">Відмовостійкість</text></g>
+  <g transform="translate(826,0)"><rect x="-92" y="40" width="184" height="96" rx="10" fill="#101418"/><rect x="-92" y="40" width="184" height="8" rx="4" fill="#d9822b"/><text y="80" fill="#fff" font-size="15" font-weight="800">Лаба 4</text><text y="104" fill="#ffd84a" font-size="14" font-weight="700">Helm chart</text><text y="124" fill="#9aa6b2" font-size="12">SPA + API + Postgres</text><text y="200" fill="currentColor" font-size="13" font-weight="600">Деплой у кластер</text></g>
+  <g transform="translate(1062,0)"><rect x="-92" y="40" width="184" height="96" rx="10" fill="#101418"/><rect x="-92" y="40" width="184" height="8" rx="4" fill="#b3261e"/><text y="80" fill="#fff" font-size="15" font-weight="800">Лаба 5</text><text y="104" fill="#ffd84a" font-size="14" font-weight="700">CRD + контролер</text><text y="124" fill="#9aa6b2" font-size="12">CronJob → pg_dump</text><text y="200" fill="currentColor" font-size="13" font-weight="600">Бекапи БД</text></g>
+ </g>
+ <g stroke="currentColor" stroke-width="2" opacity=".5" fill="none"><path d="M214 88h40m-8-6 8 6-8 6"/><path d="M450 88h40m-8-6 8 6-8 6"/><path d="M686 88h40m-8-6 8 6-8 6"/><path d="M922 88h40m-8-6 8 6-8 6"/></g>
+</svg></div>
+</div></header>
+
+<nav class="top" aria-label="Розділи"><div class="scroll">
+<a href="../index.html" style="border:1px solid var(--line)">← На головну</a><a href="#prep">Перед захистом</a><a href="#lab1">Лаба 1</a><a href="#lab2">Лаба 2</a><a href="#lab3">Лаба 3</a><a href="#lab4">Лаба 4</a><a href="#lab5">Лаба 5</a><a href="#general">Як відповідати</a><a href="#cheat">Шпаргалка команд</a>
+</div></nav>
+
+<main>
+<section class="band" id="prep"><div class="wrap">
+<h2>Перед захистом: що де лежить</h2>
+<p class="slab">Репозиторій — <code>Desktop\lab1-items-api</code>. Гілки: <code>main</code> (лаби 1–4 злиті), <code>feature/lab2-github-actions</code>, <code>feature/lab4-helm-chart</code>, <code>feature/lab5-backup-controller</code>. Звіти — <code>Desktop\падение пендосов\Звіт_ЛР1…5_CICD_Сікетін.docx</code>.</p>
+<h3>Коротко по кожній лабі</h3>
+<div class="scroll"><table>
+<thead><tr><th>Лаба</th><th>Що зроблено</th><th>Ключовий результат</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Items API (FastAPI, CRUD), Dockerfile, Azure Pipelines (Build → Test → Docker)</td><td>образ <code>kontorsk1yqqez/items-api</code> з тегами <code>latest</code> і <code>4</code> у Docker Hub</td></tr>
+<tr><td>2</td><td>GitHub Actions: <code>build-n-test</code> + reusable <code>docker-pack-n-push</code></td><td>feature-гілка → образ в артефактах, main → push у Hub; docs/README не запускають CI</td></tr>
+<tr><td>3</td><td>kind: 3 control-plane + 2 worker, експерименти з кворумом etcd</td><td>2 з 3 — записи йдуть, 1 з 3 — <code>no leader</code>, тайм-аути</td></tr>
+<tr><td>4</td><td>SPA + PostgreSQL (SQLAlchemy, Alembic) + Helm chart <code>items-app</code> + job <code>helm-pack</code></td><td>реліз <code>lab</code>, CRUD через Ingress, helm test Succeeded</td></tr>
+<tr><td>5</td><td>CRD <code>DatabaseBackup</code> + контролер на Python + RBAC</td><td>CronJob створюється/відновлюється, архів pg_dump відновлено в <code>restore_check</code></td></tr>
+</tbody></table></div>
+<h3>Чекліст за 10 хвилин до пари</h3>
+<ol class="steps">
+<li>Запустити Docker Desktop, дочекатись «Engine running».</li>
+<li>Відкрити термінал у <code>Desktop\lab1-items-api</code>, перевірити <code>docker ps</code>, <code>kind get clusters</code>.</li>
+<li>Відкрити в браузері GitHub → Actions репозиторію і Docker Hub (там видно запуски і образи).</li>
+<li>Відкрити звіти — по них теж можна захищатися, якщо щось не підніметься.</li>
+</ol>
+</div></section>
+
+<!-- ======================= LAB 1 ======================= -->
+<section class="band lab" id="lab1"><div class="wrap">
+<span class="tag">Лаба 1</span>
+<h2>CI для веб-сервісу: GitHub → Azure DevOps → Docker Hub</h2>
+<p class="lead">REST API Items на FastAPI з OpenAPI і unit-тестами, Dockerfile, pipeline в Azure DevOps, що на push у main збирає, тестує і пушить образ у Docker Hub.</p>
+<div class="grid2">
+<div>
+<h3>Простими словами</h3>
+<p>Сутність — <b>Item</b> (id, name, description, price), дані в пам'яті. Pydantic перевіряє вхід: порожня назва чи від'ємна ціна → <b>422</b>. Swagger — <code>/docs</code>, специфікація — <code>/openapi.json</code>. 8 тестів pytest.</p>
+<p>Pipeline <code>azure-pipelines.yml</code>: <b>Build</b> (<code>compileall</code>) → <b>Test</b> (pytest + JUnit-звіт, PublishTestResults) → <b>Docker</b> (Docker@2 build з тегами <code>$(Build.BuildId)</code> і <code>latest</code>, потім push через service connection <code>dockerhub-connection</code>). Тригер — гілка <code>main</code>.</p>
+<p>Нова організація Azure DevOps не мала безкоштовних hosted-агентів («No hosted parallelism…»), тому pipeline іде на <b>self-hosted агенті</b> <code>codespace-agent</code> (GitHub Codespaces, пул Default).</p>
+</div>
+<dl class="terms">
+<div><dt>CI</dt><dd>Continuous Integration — кожна зміна автоматично збирається і тестується.</dd></div>
+<div><dt>Service connection</dt><dd>збережений доступ до Docker Hub (токен), не в YAML.</dd></div>
+<div><dt>Агент / пул</dt><dd>машина, що виконує кроки pipeline; у мене self-hosted у пулі Default.</dd></div>
+<div><dt>Образ vs контейнер</dt><dd>образ — незмінний шаблон, контейнер — запущений екземпляр.</dd></div>
+</dl>
+</div>
+<div class="scroll"><table>
+<thead><tr><th>Метод</th><th>Endpoint</th><th>Коди</th></tr></thead>
+<tbody><tr><td>GET</td><td>/api/items</td><td>200</td></tr><tr><td>GET</td><td>/api/items/{id}</td><td>200, 404</td></tr><tr><td>POST</td><td>/api/items</td><td>201, 422</td></tr><tr><td>PUT</td><td>/api/items/{id}</td><td>200, 404, 422</td></tr><tr><td>DELETE</td><td>/api/items/{id}</td><td>204, 404</td></tr></tbody></table></div>
+<h3>Як запустити (PowerShell)</h3>
+<div class="cmd"><pre>git checkout a927f34          # стан репо на лабу 1 (назад: git checkout feature/lab5-backup-controller)
+python -m pytest              # 8 passed
+docker build -t items-api .
+docker run -d -p 8000:8000 --name items items-api
+start http://localhost:8000/docs</pre></div>
+<p class="mean"><b>-p 8000:8000</b> — порт ноута : порт контейнера. Зупинити: <code>docker rm -f items</code>.</p>
+<h3>Сценарій захисту (2 хв)</h3>
+<ol class="steps">
+<li>Swagger <code>/docs</code>: POST товар → 201, GET → список, GET неіснуючого → 404.<div class="say">FastAPI сам генерує OpenAPI зі схем Pydantic, тому документація завжди відповідає коду.</div></li>
+<li>Показати <code>Dockerfile</code>: python:3.12-slim, requirements → код, EXPOSE 8000, CMD uvicorn.</li>
+<li>Azure DevOps: історія запусків (Individual CI — після push), успішний #20261110.4, вкладка Tests — 8/8.<div class="say">Якщо тести впадуть — стадія Docker не виконається, зламаний образ не потрапить у Hub.</div></li>
+<li>Docker Hub: <code>kontorsk1yqqez/items-api</code> з тегами <code>latest</code> і <code>4</code> (номер збірки).</li>
+</ol>
+<h3>Питання викладача</h3>
+<details class="qa"><summary>Навіщо два теги — latest і номер збірки?</summary><div>latest — «останній», зручно для pull; номер збірки — незмінна версія, по ній можна відкотитися і знати, з якого запуску образ.</div></details>
+<details class="qa"><summary>Чому self-hosted агент?</summary><div>Новим організаціям Microsoft не дає hosted parallelism без запиту. Self-hosted — свій агент у Codespaces; після отримання ліміту досить змінити pool на ubuntu-latest.</div></details>
+<details class="qa"><summary>Де зберігається пароль Docker Hub?</summary><div>Ніде в репо: у service connection Azure DevOps зберігається Personal Access Token (Read, Write, Delete).</div></details>
+<details class="qa"><summary>Навіщо COPY requirements.txt окремо від коду?</summary><div>Кешування шарів: поки залежності не змінились, шар pip install береться з кешу, збірка швидша.</div></details>
+<details class="qa"><summary>Де дані зберігаються?</summary><div>У пам'яті процесу — після перезапуску зникають. БД з'явиться в лабі 4.</div></details>
+<h3>Скріншоти зі звіту</h3>
+<div class="galwrap" data-gal="c1"></div>
+</div></section>
+
+<!-- ======================= LAB 2 ======================= -->
+<section class="band lab" id="lab2"><div class="wrap">
+<span class="tag">Лаба 2</span>
+<h2>Той самий CI, але на GitHub Actions з reusable workflow</h2>
+<p class="lead">Workflow <code>ci.yml</code>: job <code>build-n-test</code> і виклик окремого reusable workflow <code>docker-pack-n-push.yml</code>. Push у Hub — лише з main, для інших гілок образ іде в артефакти.</p>
+<div class="grid2">
+<div>
+<h3>Простими словами</h3>
+<p><b>Тригери</b>: push у <code>main</code>, <code>feature/**</code>, <code>bugfix/**</code> + ручний <code>workflow_dispatch</code>. <code>paths-ignore: docs/**, README.md</code> — зміна лише документації CI не запускає (перевірено комітом <code>cc2ba0a</code>: 3 коміти, але 2 запуски).</p>
+<p><b>build-n-test</b>: checkout → Python 3.12 з кешем pip → залежності → <code>compileall</code> → pytest з <code>test-results.xml</code> (артефакт, навіть при падінні — <code>if: always()</code>).</p>
+<p><b>docker-pack-n-push</b> (<code>needs: build-n-test</code>) викликає <code>uses: ./.github/workflows/docker-pack-n-push.yml</code> з <code>push: ${{ github.ref == 'refs/heads/main' }}</code>. При true — login + build-push-action; при false — образ у tar і upload-artifact (секрети не потрібні).</p>
+</div>
+<dl class="terms">
+<div><dt>Reusable workflow</dt><dd>workflow з <code>on: workflow_call</code>, який викликають з інших; має inputs, secrets, outputs.</dd></div>
+<div><dt>Inputs</dt><dd>repository, tag (latest), context, dockerfile, push, artifact-name, retention-days.</dd></div>
+<div><dt>GitHub Secrets</dt><dd><code>DOCKERHUB_USERNAME</code>, <code>DOCKERHUB_TOKEN</code> (PAT Read&amp;Write); у логах маскуються.</dd></div>
+<div><dt>Артефакт</dt><dd>файл, збережений з запуску (items-api-image.tar 49 МБ, test-results).</dd></div>
+</dl>
+</div>
+<h3>Як показати</h3>
+<div class="cmd"><pre>git checkout feature/lab2-github-actions
+code .github/workflows/ci.yml .github/workflows/docker-pack-n-push.yml
+start https://github.com/kontosk1yqqez/lab1-items-api/actions</pre></div>
+<h3>Сценарій захисту (2 хв)</h3>
+<ol class="steps">
+<li><code>ci.yml</code>: on.push.branches, paths-ignore, два jobs, <code>needs</code>.<div class="say">Логіку Docker винесено окремо, щоб перевикористати — у лабі 4 той самий workflow збирає три образи через matrix.</div></li>
+<li><code>docker-pack-n-push.yml</code>: <code>workflow_call</code>, inputs, умови <code>if: ${{ inputs.push }}</code>.</li>
+<li>Actions: запуск #1 (feature) — артефакт items-api-image; запуск #2 (main, merge <code>aab784d</code>) — Login і Build and push виконані.</li>
+<li>Docker Hub: <code>items-api:latest</code>, час створення = час запуску #2.</li>
+</ol>
+<h3>Питання викладача</h3>
+<details class="qa"><summary>Чим reusable workflow відрізняється від composite action?</summary><div>Reusable — цілий workflow з власними jobs і runner, викликається на рівні job (<code>uses:</code> у job). Composite action — набір кроків, вставляється всередину job.</div></details>
+<details class="qa"><summary>Чому для feature-гілок секрети не потрібні?</summary><div>Кроки login і push пропускаються умовою <code>if</code>; образ лише збирається в tar.</div></details>
+<details class="qa"><summary>Що означає feature/** а не feature/*?</summary><div><code>**</code> захоплює і вкладені імена на зразок feature/a/b.</div></details>
+<details class="qa"><summary>Навіщо if: always() на звіті тестів?</summary><div>Щоб звіт завантажився і при падінні тестів — саме тоді він найпотрібніший.</div></details>
+<h3>Скріншоти зі звіту</h3>
+<div class="galwrap" data-gal="c2"></div>
+</div></section>
+
+<!-- ======================= LAB 3 ======================= -->
+<section class="band lab" id="lab3"><div class="wrap">
+<span class="tag">Лаба 3</span>
+<h2>Відмовостійкий Kubernetes: 3 control-plane, etcd і кворум</h2>
+<p class="lead">Кластер kind <code>lectures</code>: 3 control-plane + 2 worker (Kubernetes v1.32.2, etcd 3.5.16). Досліджено etcd, лідера Raft, роботу з кворумом 2/3 і втрату кворуму 1/3.</p>
+<div class="grid2">
+<div>
+<h3>Простими словами</h3>
+<p>Усі 5 нод — Docker-контейнери. Перед трьома kube-apiserver kind ставить HAProxy на <code>127.0.0.1:6443</code>. На кожній control-plane — static pods (apiserver, scheduler, controller-manager, <b>etcd</b>). Три etcd = один кластер Raft.</p>
+<p>Docker Desktop у мене на <b>cgroup v1</b>, тому в конфіг kind додано <code>KubeletConfiguration: failCgroupV1: false</code>.</p>
+<p><b>Хід</b>: лідер — <code>lectures-control-plane</code> (term 2) → <code>docker pause</code> лідера → нові вибори, лідер <code>control-plane3</code>, term 3, ConfigMap <code>quorum-two</code> створено за 0,1 с → pause ще однієї → <code>no leader</code>, kubectl EOF, put і лінеаризоване get — тайм-аут, серіалізоване get — працює → unpause → <code>quorum-lost</code> NotFound, <code>quorum-restored</code> створено, Raft index вирівнявся (1400).</p>
+</div>
+<dl class="terms">
+<div><dt>Кворум</dt><dd>⌊N/2⌋+1: для 3 — 2, для 2 — теж 2.</dd></div>
+<div><dt>Term</dt><dd>номер «епохи» лідерства, росте на кожних виборах.</dd></div>
+<div><dt>Raft index / applied</dt><dd>останній запис у журналі / останній застосований до сховища.</dd></div>
+<div><dt>WAL / snap</dt><dd>журнал попереднього запису і снапшоти + база db (bbolt) у <code>/var/lib/etcd/member</code>.</dd></div>
+<div><dt>Static pod</dt><dd>pod з маніфесту в <code>/etc/kubernetes/manifests</code>, ним керує kubelet; ім'я = <code>etcd-&lt;нода&gt;</code>.</dd></div>
+</dl>
+</div>
+<div class="warn"><b>Живий запуск важкий</b>: 5 нод kind потребують ~6 ГБ RAM у Docker. Якщо не підніметься — захищайся по звіту і скріншотах нижче.</div>
+<h3>Як запустити наживо (Git Bash)</h3>
+<div class="cmd"><pre>kind create cluster --config kind-cluster.yaml --retain
+kubectl get nodes -o wide
+kubectl -n kube-system get pods -l component=etcd -o wide
+source lab3-lib.sh            # функція etcd() → etcdctl усередині ноди
+etcd member list -w table
+etcd endpoint status --cluster -w table   # стовпець IS LEADER
+docker pause lectures-control-plane       # зупинити лідера
+kubectl create configmap quorum-two -n etcd-lab --from-literal=a=b
+docker unpause lectures-control-plane</pre></div>
+<h3>Підсумкова таблиця</h3>
+<div class="scroll"><table>
+<thead><tr><th>Стан</th><th>Доступно</th><th>Лідер, term</th><th>Запис</th></tr></thead>
+<tbody>
+<tr><td>До відмови</td><td>3 / 3</td><td>control-plane, 2</td><td>quorum-baseline ✔</td></tr>
+<tr><td>Перша відмова</td><td>2 / 3</td><td>control-plane3, 3</td><td>quorum-two ✔ (0,1 с)</td></tr>
+<tr><td>Друга відмова</td><td>1 / 3</td><td>немає (no leader)</td><td>kubectl EOF, put — тайм-аут</td></tr>
+<tr><td>Відновлення</td><td>2 → 3 / 3</td><td>control-plane3, 3</td><td>quorum-restored ✔, quorum-lost — NotFound</td></tr>
+</tbody></table></div>
+<h3>Сценарій захисту</h3>
+<ol class="steps">
+<li>Схема стенда і таблиця розміщення компонентів.<div class="say">Kubernetes-кластер — 5 нод, а кластер etcd — лише 3 члени на control-plane; кворум рахується тільки серед них.</div></li>
+<li>member list + endpoint status: хто лідер, term, index.</li>
+<li>Відмова лідера → нові вибори, записи проходять.</li>
+<li>Відмова другої → no leader; серіалізоване читання працює, лінеаризоване — ні.<div class="say">endpoint status відповідає, бо читає локальний стан процесу, а не проходить через Raft. Успішний запис — єдиний доказ кворуму.</div></li>
+<li>Відновлення: операції під час втрати кворуму не застосовані.</li>
+</ol>
+<h3>Питання викладача (контрольні)</h3>
+<details class="qa"><summary>1. Чим відрізняється Kubernetes-кластер і кластер etcd?</summary><div>K8s — 5 нод з kubelet, API-серверами, контролерами, Pod-ами. etcd — 3 члени Raft на control-plane, що зберігають стан. Worker-и в etcd не входять.</div></details>
+<details class="qa"><summary>2. Де працюють учасники etcd і як знайти лідера?</summary><div>Static pod etcd-&lt;нода&gt; на кожній control-plane, дані в /var/lib/etcd. Лідер — <code>etcdctl endpoint status --cluster -w table</code>, стовпець IS LEADER, зіставлення ID з member list.</div></details>
+<details class="qa"><summary>3. Для чого term, Raft index і applied index?</summary><div>Term — епоха лідерства, відкидає повідомлення старого лідера. Raft index — останній запис журналу. Applied — останній застосований; різниця = відставання.</div></details>
+<details class="qa"><summary>4. Чому трьом потрібно два голоси, а двом — теж два?</summary><div>Кворум — строга більшість ⌊N/2⌋+1. 3 → 2, 2 → 2. Тому 2 члени не переживають жодної відмови; парна кількість не додає стійкості.</div></details>
+<details class="qa"><summary>5. Чому зупинений учасник не зникає з membership?</summary><div>Склад змінюється лише явною операцією через консенсус; автоматичне вилучення через тимчасові збої змінювало б кворум і ризикувало split-brain.</div></details>
+<details class="qa"><summary>6. Endpoint status vs успішний запис?</summary><div>Status — локальний стан одного процесу без Raft. Запис підтверджується більшістю — доказ кворуму.</div></details>
+<details class="qa"><summary>7. Чому тайм-аут kubectl не доводить втрату кворуму?</summary><div>Причиною може бути балансувальник, apiserver, мережа чи вибори; запис міг застосуватись пізніше. Тому перевіряють etcdctl і повторно після стабілізації.</div></details>
+<details class="qa"><summary>8. Лінеаризоване vs серіалізоване читання?</summary><div><code>--consistency=l</code> через лідера і кворум — гарантовано свіже. <code>=s</code> — з локальної копії, швидко, але може бути застарілим.</div></details>
+<details class="qa"><summary>9. Чому Pod-и працюють без кворуму?</summary><div>Вони вже запущені kubelet і runtime; etcd потрібен лише для зміни бажаного стану.</div></details>
+<details class="qa"><summary>10. Чому 5 нод kind на одному ПК не захищають від його відмови?</summary><div>Спільне ядро, диск, мережа, живлення — відмова ПК чи Docker зупиняє все.</div></details>
+<h3>Скріншоти зі звіту</h3>
+<div class="galwrap" data-gal="c3"></div>
+</div></section>
+
+<!-- ======================= LAB 4 ======================= -->
+<section class="band lab" id="lab4"><div class="wrap">
+<span class="tag">Лаба 4</span>
+<h2>Items: SPA + FastAPI + PostgreSQL, Helm chart і CI з пакуванням чарта</h2>
+<p class="lead">Клієнт (nginx + JS), backend на PostgreSQL (SQLAlchemy, Code-First), мігратор Alembic, Helm chart <code>k8s/items-app</code>, matrix із 3 образів і job <code>helm-pack</code> у CI.</p>
+<div class="grid2">
+<div>
+<h3>Простими словами</h3>
+<p><b>Frontend</b> — HTML/CSS/JS без фреймворку, fetch до <code>/api</code> (відносний шлях — тому працює на будь-якому host з Ingress). <code>40-config.sh</code> генерує <code>config.js</code> зі змінної <code>API_BASE_URL</code>, nginx через envsubst отримує <code>API_UPSTREAM</code>.</p>
+<p><b>БД</b>: модель <code>ItemModel</code> → <code>alembic revision --autogenerate</code> → ревізія 0001. Мігратор чекає БД (30 спроб) і робить <code>upgrade head</code>. ConnectionString — <code>DATABASE_URL</code> з Secret релізу.</p>
+<p><b>Чарт</b> одним релізом ставить: StorageClass, PV (hostPath), PVC, Secret, headless Service + StatefulSet Postgres 16, Job міграцій (ім'я з номером ревізії), ConfigMap, Deployment+Service API (NodePort 32010), frontend, Ingress (<code>/api</code> → api, <code>/</code> → frontend), helm test.</p>
+</div>
+<dl class="terms">
+<div><dt>Helm chart</dt><dd>пакет шаблонів K8s; <code>Chart.yaml</code> (version 0.1.0, appVersion 2.0.0) + <code>values.yaml</code>.</dd></div>
+<div><dt>Release</dt><dd>встановлений екземпляр чарта (<code>lab</code> у namespace <code>webapp-lab</code>), має ревізії.</dd></div>
+<div><dt>StatefulSet</dt><dd>для БД: стабільне ім'я Pod (db-0) і свій том.</dd></div>
+<div><dt>Ingress</dt><dd>маршрутизація HTTP за host/шляхом до Services (NGINX Ingress Controller).</dd></div>
+<div><dt>Code-First</dt><dd>структура таблиць у коді (ORM), міграції генеруються з моделей.</dd></div>
+</dl>
+</div>
+<h3>Як запустити (Helm у kind)</h3>
+<div class="cmd"><pre>git checkout feature/lab4-helm-chart
+kind create cluster --config k8s/kind-webapp.yaml
+kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.12.0/deploy/static/provider/kind/deploy.yaml
+kubectl -n ingress-nginx wait --for=condition=ready pod -l app.kubernetes.io/component=controller --timeout=180s
+docker build -t kontorsk1yqqez/items-api:latest .
+docker build -t kontorsk1yqqez/items-frontend:latest frontend
+docker build -t kontorsk1yqqez/items-migrator:latest -f migrator/Dockerfile .
+kind load docker-image kontorsk1yqqez/items-api:latest kontorsk1yqqez/items-frontend:latest kontorsk1yqqez/items-migrator:latest --name webapp
+helm lint k8s/items-app --strict
+helm upgrade --install lab k8s/items-app -n webapp-lab --create-namespace -f k8s/values.lab.yaml --wait --wait-for-jobs
+helm test lab -n webapp-lab --logs
+start http://webapp.127.0.0.1.nip.io/</pre></div>
+<h3>Сценарій захисту (3 хв)</h3>
+<ol class="steps">
+<li>Клієнт через Ingress: додати, редагувати (8 999 → 8 499), видалити товар.</li>
+<li><code>kubectl get all,pvc,ingress -n webapp-lab</code>: 2 Pod API, frontend, db-0, Job міграцій Completed, PVC Bound.<div class="say">Job міграцій має номер ревізії в імені — при кожному helm upgrade створюється новий, а Alembic застосовує лише відсутні ревізії.</div></li>
+<li>Видалити Pod БД → дані на місці (PVC/PV).</li>
+<li><code>helm upgrade --set api.replicaCount=3</code> → <code>helm rollback lab 1</code> → <code>helm history lab</code>.</li>
+<li>GitHub Actions: matrix items-api / items-frontend / items-migrator + helm-pack → артефакт <code>helm-chart</code> (items-app-0.1.0.tgz + rendered.yaml).</li>
+</ol>
+<h3>Питання викладача</h3>
+<details class="qa"><summary>Як ConnectionString залежить від середовища?</summary><div>Береться з <code>DATABASE_URL</code>: локально SQLite, у тестах in-memory SQLite, у K8s — із Secret, який Helm будує з <code>db.*</code> релізу. Пароль — через <code>--set db.password</code> або <code>db.existingSecret</code>.</div></details>
+<details class="qa"><summary>Що робить helm-pack?</summary><div>helm show chart → helm lint --strict (з дефолтними values і values.lab.yaml) → helm template → helm package → upload-artifact.</div></details>
+<details class="qa"><summary>Чому frontend звертається до /api, а не до адреси сервера?</summary><div>Відносний шлях іде на той самий host, що в Ingress, а Ingress спрямовує /api до backend — адресу не треба зашивати під кожне середовище.</div></details>
+<details class="qa"><summary>Навіщо initContainer у Job міграцій?</summary><div>Чекає <code>pg_isready</code>, поки PostgreSQL не підніметься, щоб міграція не падала.</div></details>
+<details class="qa"><summary>Чому NodePort для API?</summary><div>Так на діаграмі з методички (users-api-svc of NodeType); браузер усе одно ходить через Ingress.</div></details>
+<h3>Скріншоти зі звіту</h3>
+<div class="galwrap" data-gal="c4"></div>
+</div></section>
+
+<!-- ======================= LAB 5 ======================= -->
+<section class="band lab" id="lab5"><div class="wrap">
+<span class="tag">Лаба 5</span>
+<h2>Власний ресурс DatabaseBackup і контролер, що робить CronJob бекапів</h2>
+<p class="lead">CRD <code>databasebackups.backup.example.com</code> + контролер на Python (LIST/WATCH, reconcile, черга) + RBAC. CronJob за розкладом робить <code>pg_dump</code> у PVC.</p>
+<div class="grid2">
+<div>
+<h3>Простими словами</h3>
+<p>Користувач пише <b>DatabaseBackup</b> (schedule, timeZone, connectionSecretName, backupPVCName). Мій контролер бачить його і створює <b>CronJob</b> з ownerReferences. Далі вбудовані контролери: CronJob → <b>Job</b> → <b>Pod</b>, а Pod робить <code>pg_dump -Fc</code> у <code>/backups</code>.</p>
+<p><b>Контролер</b>: потоки <code>watch-dbb</code> (LIST + WATCH з resourceVersion, при 410 Gone — новий LIST), <code>watch-cj</code> (видалений чи змінений CronJob → у чергу), <code>resync</code> кожні 60 с, один <code>worker</code>. Черга без дублікатів. Reconcile: немає CronJob → create; є свій → patch лише розбіжностей; чужий → CONFLICT, не чіпає.</p>
+<p><b>Валідація CRD</b>: required schedule, connectionSecretName, backupPVCName (minLength 1), timeZone default <code>Etc/UTC</code>. Без schedule → <code>spec.schedule: Required value</code>.</p>
+</div>
+<dl class="terms">
+<div><dt>CRD</dt><dd>реєструє власний тип у API-сервері (тут — DatabaseBackup, v1alpha1, shortName dbb).</dd></div>
+<div><dt>Reconcile</dt><dd>звірка бажаного стану з фактичним і виправлення різниці.</dd></div>
+<div><dt>ownerReferences</dt><dd>«хто власник» — збирач сміття видаляє дочірні об'єкти разом з власником.</dd></div>
+<div><dt>RBAC</dt><dd>ServiceAccount + Role + RoleBinding: databasebackups get/list/watch, cronjobs get/list/watch/create/patch. Secret — ні.</dd></div>
+<div><dt>410 Gone</dt><dd>resourceVersion застарів — треба повторний LIST.</dd></div>
+</dl>
+</div>
+<h3>Як запустити (кластер webapp з лаби 4)</h3>
+<div class="cmd"><pre>git checkout feature/lab5-backup-controller
+kubectl apply -f k8s/backup/databasebackup-crd.yaml
+kubectl wait --for=condition=Established crd/databasebackups.backup.example.com
+kubectl apply -f k8s/backup/00-namespace.yaml -f k8s/backup/secret-users-db-connection.yaml -f k8s/backup/pvc-postgres-backups.yaml
+docker build -t kontorsk1yqqez/databasebackup-controller:latest backup-controller
+kind load docker-image kontorsk1yqqez/databasebackup-controller:latest --name webapp
+kubectl apply -f k8s/backup/rbac.yaml -f k8s/backup/controller-deployment.yaml
+kubectl apply -f k8s/backup/databasebackup.yaml
+kubectl get databasebackup,cronjob -n demo</pre></div>
+<h3>Сценарій захисту (4 хв)</h3>
+<ol class="steps">
+<li><code>kubectl get dbb,cronjob -n demo</code> + <code>-o yaml</code>: ownerReferences → UID DatabaseBackup.</li>
+<li>Змінити розклад: <code>kubectl patch dbb users-db-backup -n demo --type merge -p '{"spec":{"schedule":"*/30 * * * *"}}'</code> → той самий CronJob (UID не змінився), PATCHED.</li>
+<li><code>kubectl delete cronjob users-db-backup -n demo</code> → за ~10 мс знову є (новий UID).<div class="say">Контролер спостерігає і за CronJob: подія DELETED ставить DatabaseBackup у чергу, reconcile бачить, що CronJob немає, і створює його.</div></li>
+<li>Ручний бекап: <code>kubectl create job backup-manual --from=cronjob/users-db-backup -n demo</code> → у лозі шлях до .dump.</li>
+<li>Відновлення: <code>pg_restore --list</code>, потім у порожню БД <code>restore_check</code> — контрольний запис CONTROL-LAB5 на місці.</li>
+<li>RBAC: <code>kubectl auth can-i list secrets -n demo --as=system:serviceaccount:demo:databasebackup-controller</code> → no.</li>
+</ol>
+<h3>Питання викладача</h3>
+<details class="qa"><summary>Хто створює кожен об'єкт?</summary><div>DatabaseBackup — користувач; CronJob — мій контролер; Job — вбудований контролер CronJob; Pod — контролер Job; архів — pg_dump у Pod.</div></details>
+<details class="qa"><summary>Чому контролеру не потрібен доступ до Secret?</summary><div>Він лише вписує ім'я Secret в шаблон Pod (envFrom); читає Secret kubelet при запуску Pod.</div></details>
+<details class="qa"><summary>Чому одна репліка контролера?</summary><div>Звірка послідовна, без конкуренції й дублікатів CronJob; strategy Recreate.</div></details>
+<details class="qa"><summary>Що буде, якщо pg_dump впаде?</summary><div>Тимчасовий <code>*.dump.partial</code> видаляється, Job завершується з кодом помилки pg_dump, архіву немає (перевірено невірним паролем).</div></details>
+<details class="qa"><summary>Чому образ postgres:16-alpine?</summary><div>pg_dump має бути тієї ж мажорної версії, що й сервер (16).</div></details>
+<details class="qa"><summary>Навіщо resync кожні 60 с, якщо є watch?</summary><div>Страхування від втрачених подій — повна звірка все одно приведе стан до бажаного.</div></details>
+<h3>Скріншоти зі звіту</h3>
+<div class="galwrap" data-gal="c5"></div>
+</div></section>
+
+<!-- ======================= GENERAL ======================= -->
+<section class="band lab" id="general"><div class="wrap">
+<h2>Як відповідати і загальні питання з курсу</h2>
+<h3>Порядок захисту, щоб ішло швидко</h3>
+<ol class="steps">
+<li>Одним реченням: що за лаба і що вона додає до попередньої.</li>
+<li>Показати результат: запуск у GitHub Actions / Azure, образ у Hub, об'єкти в кластері.</li>
+<li>Відкрити ключовий файл (pipeline YAML, чарт, контролер) і пройтися по ньому.</li>
+<li>Не знаєш — скажи, де це в репо, і відкрий.</li>
+</ol>
+<h3>Загальні питання</h3>
+<details class="qa"><summary>CI vs CD?</summary><div>CI — автоматична збірка і тести кожної зміни. CD — автоматична доставка/розгортання перевіреного артефакту (у мене — образ у Hub і Helm chart в артефактах, деплой у kind).</div></details>
+<details class="qa"><summary>Azure Pipelines vs GitHub Actions?</summary><div>Обидва — CI в YAML. Azure: stages/jobs/tasks, service connections, агенти й пули. GitHub: workflows/jobs/steps, actions з Marketplace, Secrets, reusable workflows; код і CI в одному місці.</div></details>
+<details class="qa"><summary>Docker vs Kubernetes?</summary><div>Docker пакує і запускає контейнер. Kubernetes оркеструє багато контейнерів на нодах: розміщення, масштабування, самовідновлення, мережа, томи.</div></details>
+<details class="qa"><summary>Deployment vs StatefulSet vs Job vs CronJob?</summary><div>Deployment — безстанові репліки (API). StatefulSet — стабільні імена й томи (БД). Job — разове завдання до завершення (міграції). CronJob — Job за розкладом (бекапи).</div></details>
+<details class="qa"><summary>Де зберігати секрети?</summary><div>Ніколи в репо: Azure service connection, GitHub Secrets, Kubernetes Secret, <code>--set</code>/existingSecret у Helm.</div></details>
+</div></section>
+
+<!-- ======================= CHEAT ======================= -->
+<section class="band lab" id="cheat"><div class="wrap">
+<h2>Шпаргалка команд</h2>
+<div class="cmd"><pre># Docker
+docker build -t items-api .          docker run -d -p 8000:8000 items-api
+docker ps                             docker logs &lt;id&gt;       docker rm -f &lt;id&gt;
+# kind / kubectl
+kind get clusters                     kind load docker-image &lt;img&gt; --name webapp
+kubectl get pods -A                   kubectl describe pod &lt;p&gt; -n &lt;ns&gt;
+kubectl logs deploy/databasebackup-controller -n demo
+kubectl auth can-i &lt;verb&gt; &lt;res&gt; -n demo --as=system:serviceaccount:demo:databasebackup-controller
+# Helm
+helm lint k8s/items-app --strict      helm package k8s/items-app --destination dist
+helm list -A                          helm history lab -n webapp-lab
+helm upgrade lab k8s/items-app -n webapp-lab --set api.replicaCount=3
+helm rollback lab 1 -n webapp-lab     helm test lab -n webapp-lab --logs
+# Git
+git log --oneline --graph --all       git checkout &lt;гілка&gt;</pre></div>
+</div></section>
+</main>
+
+<dialog id="dlg"><img alt=""><p></p></dialog>
+
+<script>
+const G={
+c1:["Код вебсервісу app/main.py","Swagger UI Items API","GET /api/items — JSON","Dockerfile","Репозиторій GitHub lab1-items-api","Service connections Azure DevOps","Історія запусків pipeline","Self-hosted агент codespace-agent","azure-pipelines.yml (1–36)","azure-pipelines.yml (26–68)","Успішний запуск #20261110.4","Unit-тести: 8 з 8","Кроки стадії Docker-образ","Журнал публікації в Docker Hub","Образ з тегами latest і 4 у Docker Hub"],
+c2:["Unit-тести (8)","CI #1 на feature-гілці: образ в артефактах","Коміт cc2ba0a (лише docs/) — запуску немає","Сторінка Actions: два запуски CI","CI #2 на main: push у Docker Hub","items-api:latest завантажується з Docker Hub"],
+c3:["Версії kind, kubectl, cgroup","Схема стенда 3+2","kind create cluster","5 нод Ready","Pod-и kube-system, 3 etcd","Static pods і kubelet на нодах","Каталог даних etcd","member list, status, health (3/3)","ConfigMap quorum-baseline, pause лідера","Новий лідер, term 3","quorum-two за кворуму 2/3","no leader, unhealthy","Запис без кворуму","Повернення ноди: 2/3","quorum-lost NotFound, quorum-restored","3/3 healthy, ресурси кластера"],
+c4:["Об'єкти K8s чарта items-app","Клієнт через Ingress","Додавання товару","Редагування товару","Список після змін","Видалення: 204, потім 404","Job міграцій, таблиці в PostgreSQL","CRUD через Ingress","Дані після видалення Pod БД","Структура k8s/","Створення кластера kind","Збирання 3 образів і kind load","helm show chart, lint, package","helm upgrade --install","Pod-и, Services, StatefulSet, Job","PVC, Ingress, StorageClass, PV","helm test","upgrade, rollback, history","Перевизначення host Ingress","CI #3: matrix 3 образів + helm-pack","CI #4 на main: образи в Hub","Артефакти запусків","Образи в Docker Hub","Репозиторій після злиття ЛР4"],
+c5:["Об'єкти ЛР5 і хто їх створює","Контрольний запис CONTROL-LAB5","CRD, namespace, Secret, PVC, DatabaseBackup","Валідація: без spec.schedule","Образ контролера, RBAC, Deployment","CronJob створено, ownerReferences","Новий розклад, той самий UID","Видалений CronJob відновлено","Журнал контролера","Ручний Job: шлях до архіву","pg_restore --list","Відновлення в restore_check","kubectl auth can-i","Запуск за розкладом */2","Помилка pg_dump, видалення DBB","Чужий CronJob: CONFLICT","Паралельні зміни: черга без дублів","CI #6: образ контролера в matrix"]
+};
+const dlg=document.getElementById('dlg');
+document.querySelectorAll('.galwrap').forEach(w=>{
+  const k=w.dataset.gal, gal=document.createElement('div'); gal.className='gal';
+  G[k].forEach((c,i)=>{
+    const f=document.createElement('figure');
+    f.innerHTML=`<img src="img/${k}_${i+1}.jpg" loading="lazy" alt="${c}"><figcaption>Рис. ${i+1} — ${c}</figcaption>`;
+    f.querySelector('img').onclick=()=>{dlg.querySelector('img').src=`img/${k}_${i+1}.jpg`;dlg.querySelector('p').textContent=`Рис. ${i+1} — ${c}`;dlg.showModal();};
+    gal.appendChild(f);
+  });
+  const nav=document.createElement('div'); nav.className='galnav';
+  nav.innerHTML='<button type="button" data-d="-1">← Назад</button><button type="button" data-d="1">Далі →</button>';
+  nav.onclick=e=>{const d=+e.target.dataset.d; if(d) gal.scrollBy({left:d*gal.clientWidth*.85,behavior:'smooth'});};
+  w.append(nav,gal);
+});
+dlg.onclick=()=>dlg.close();
+document.querySelectorAll('.cmd').forEach(c=>{
+  const b=document.createElement('button'); b.type='button'; b.textContent='Копіювати';
+  b.onclick=()=>{navigator.clipboard.writeText(c.querySelector('pre').innerText); b.textContent='Скопійовано'; setTimeout(()=>b.textContent='Копіювати',1200);};
+  c.appendChild(b);
+});
+</script>
+</body>
+</html>

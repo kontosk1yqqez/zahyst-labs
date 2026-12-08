@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Захист лаб 1–8 · Мережі · Шпаргалка</title>
+<style>
+:root{
+  --bg:#f6f7fb; --card:#fff; --ink:#1d2330; --muted:#5d6678; --line:#e3e6ee;
+  --l1:#2563eb; --l2:#0891b2; --l3:#16a34a; --l4:#9333ea;
+  --l5:#0f8b8d; --l6:#4b5bd6; --l7:#c27c0e; --l8:#c2410c;
+  --acc:#334155;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{position:sticky;top:0;z-index:20;background:#141a26;color:#fff;box-shadow:0 2px 10px #0003}
+.bar{max-width:1180px;margin:auto;display:flex;align-items:center;gap:12px;padding:10px 18px;flex-wrap:wrap}
+.brand{font-weight:700;letter-spacing:.2px;margin-right:auto}
+.brand small{display:block;font-weight:400;opacity:.7;font-size:12px}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav button{background:transparent;border:1px solid #ffffff30;color:#fff;padding:6px 12px;border-radius:999px;cursor:pointer;font:inherit;font-size:14px}
+nav button:hover{background:#ffffff18}
+nav button.on{background:var(--acc);border-color:var(--acc)}
+main{max-width:1180px;margin:auto;padding:22px 18px 80px}
+section.page{display:none} section.page.on{display:block}
+h1{font-size:30px;margin:6px 0 4px;line-height:1.25} h2{font-size:22px;margin:0 0 12px;color:var(--acc)} h3{font-size:17px;margin:18px 0 6px}
+.lead{color:var(--muted);font-size:17px;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:0 0 18px;box-shadow:0 1px 2px #0000000a}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.grid .card{margin:0}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--c,var(--acc)) 12%,#fff);color:var(--c,var(--acc));font-size:13px;font-weight:600;margin:0 6px 6px 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.toc a{font-size:14px;text-decoration:none;color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 35%,#fff);border-radius:999px;padding:4px 12px;background:#fff}
+.toc a:hover{background:color-mix(in srgb,var(--acc) 10%,#fff)}
+code,kbd{font-family:Consolas,"Cascadia Mono",monospace;font-size:.92em}
+code{background:#eef0f6;padding:1px 6px;border-radius:5px}
+kbd{background:#fff;border:1px solid #c9cdd8;border-bottom-width:2px;border-radius:5px;padding:0 6px}
+pre{background:#10151f;color:#e6edf3;padding:14px 16px;border-radius:10px;overflow:auto;font-size:14px;line-height:1.5}
+pre .c{color:#7d8899}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#f2f4f9;font-weight:600}
+.tw{overflow-x:auto}
+.say{border-left:4px solid var(--acc);background:color-mix(in srgb,var(--acc) 7%,#fff);padding:10px 14px;border-radius:0 10px 10px 0;margin:8px 0}
+.say::before{content:"🗣 Кажемо: ";font-weight:700;color:var(--acc)}
+.warn{border-left:4px solid #d97706;background:#fff7e8;padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+ol.steps>li{counter-increment:s;position:relative;padding:10px 0 10px 46px;border-bottom:1px dashed var(--line)}
+ol.steps>li:last-child{border-bottom:0}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:9px;width:32px;height:32px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700}
+details{border:1px solid var(--line);border-radius:10px;margin:8px 0;background:#fff}
+summary{cursor:pointer;padding:10px 14px;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ ";color:var(--acc)}
+details[open] summary::before{content:"▾ "}
+details>div{padding:0 16px 12px}
+.shots{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+figure img{width:100%;height:170px;object-fit:cover;object-position:top;display:block;cursor:zoom-in;background:#f2f4f9}
+figcaption{font-size:13px;padding:8px 10px;color:var(--muted)}
+#lightbox{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;flex-direction:column;z-index:50;cursor:zoom-out;padding:20px}
+#lightbox img{max-width:96vw;max-height:88vh;border-radius:8px;background:#fff}
+#lightbox p{color:#fff;margin:8px 0 0;font-size:14px}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.term{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.term b{color:var(--acc)}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.flow>div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:10px 14px;font-size:15px}
+.flow b{color:var(--c)}
+@media(max-width:760px){
+  .bar{padding:8px 12px;gap:8px;display:grid;grid-template-columns:auto 1fr;align-items:center}
+  .bar>a{font-size:13px!important;padding:5px 10px!important;white-space:nowrap}
+  .brand{font-size:13px;line-height:1.25;margin:0}
+  nav{grid-column:1/-1}
+  .brand small{display:none}
+  nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 -12px;padding:0 12px 2px}
+  nav::-webkit-scrollbar{display:none}
+  nav button{flex:none;padding:7px 13px}
+}
+@media print{header{display:none} section.page{display:block!important} .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <a href="../index.html" style="color:#fff;text-decoration:none;border:1px solid #ffffff40;border-radius:999px;padding:6px 12px;font-size:14px">← На головну</a>
+  <div class="brand">Захист лаб 1–8 · Архітектура, адміністрування та безпека інформаційних мереж<small>Сікетін Д.С., КС-41 · викладач Трусов М.А.</small></div>
+  <nav id="nav">
+    <button data-p="start" data-c="#334155">Старт</button>
+    <button data-p="l1" data-c="#2563eb">1 · Packet Tracer</button>
+    <button data-p="l2" data-c="#0891b2">2 · Статика</button>
+    <button data-p="l3" data-c="#16a34a">3 · Резерв</button>
+    <button data-p="l4" data-c="#9333ea">4 · OSPF</button>
+    <button data-p="l5" data-c="#0f8b8d">5 · DHCP/DNS</button>
+    <button data-p="l6" data-c="#4b5bd6">6 · RSA+AES</button>
+    <button data-p="l7" data-c="#c27c0e">7 · Сесії+SHA</button>
+    <button data-p="l8" data-c="#c2410c">8 · OIDC</button>
+  </nav>
+</div></header>
+
+<main>
+<!-- ============================ START ============================ -->
+<section class="page" id="start">
+  <h1>Як користуватись цією шпаргалкою</h1>
+  <p class="lead">Усе по моїх лабах 1–8: що відкрити, що показати, що сказати, теорія простими словами і відповіді на контрольні питання. Скріншоти — з моїх звітів (клік — збільшити).</p>
+
+  <div class="grid">
+    <div class="card" style="--c:var(--l1)"><span class="pill">Лаба 1</span><h3>Packet Tracer: PC, Switch, Hub</h3>Мережа 192.168.1.0/24, ping, симуляція ICMP, різниця хаб / комутатор.</div>
+    <div class="card" style="--c:var(--l2)"><span class="pill">Лаба 2</span><h3>Статична маршрутизація</h3>Дві мережі класу C через R0–R1, потім через R2, R3. <code>ip route</code>, tracert.</div>
+    <div class="card" style="--c:var(--l3)"><span class="pill">Лаба 3</span><h3>Резервний маршрут</h3>Gigabit-канал R0–R1, адміністративна відстань 4 і 8, плаваючий статичний маршрут.</div>
+    <div class="card" style="--c:var(--l4)"><span class="pill">Лаба 4</span><h3>Підмережі + OSPF</h3>10.10.10.0/24 → /27 /28 /29 /30, OSPF area 0, passive-interface.</div>
+    <div class="card" style="--c:var(--l5)"><span class="pill">Лаба 5</span><h3>DHCP + DNS</h3>DHCP relay (<code>ip helper-address</code>), A-запис <code>www.siketin-lab5.ua</code>.</div>
+    <div class="card" style="--c:var(--l6)"><span class="pill">Лаба 6</span><h3>Клієнт-сервер RSA + AES</h3>FastAPI + клієнт, гібридне шифрування, Swagger, Docker, CI.</div>
+    <div class="card" style="--c:var(--l7)"><span class="pill">Лаба 7</span><h3>Термін сесії, 440, SHA-256</h3>ExpiredAt, код 440 → нова сесія, хеш у запиті, GET /api/sessions.</div>
+    <div class="card" style="--c:var(--l8)"><span class="pill">Лаба 8</span><h3>Keycloak + React + Bearer</h3>OIDC, PKCE S256, захист усіх /api, client_credentials.</div>
+  </div>
+  <br>
+  <div class="card">
+    <h2>Де що лежить</h2>
+<pre>Desktop\
+├── Lab1_Task1_PC_Router.pkt, Lab1_PacketTracer.pkt   ← лаба 1
+├── Lab2_Task1.pkt, Lab2_Task2.pkt                    ← лаба 2
+└── падение пендосов\
+    ├── Lab3.pkt                    ← лаба 3
+    ├── Lab4_Task1.pkt, Lab4.pkt    ← лаба 4
+    ├── Lab5.pkt                    ← лаба 5
+    ├── lab6-secure-channel\        ← лаба 6
+    ├── lab7-session-integrity\     ← лаба 7
+    ├── lab8-oidc\                  ← лаба 8 (compose.yaml, keycloak\, spa\)
+    └── Звіт_ЛР3…ЛР8_Сікетін_КС-41.pdf</pre>
+    <div class="warn">Лаби 6–8: порт <b>8000</b> займає сервер — одночасно запускай сервер тільки однієї лаби. Зупинити — <kbd>Ctrl</kbd>+<kbd>C</kbd>.</div>
+  </div>
+
+  <div class="card">
+    <h2>Загальна стратегія захисту (1 хвилина)</h2>
+    <ol class="steps">
+      <li><b>Назва і мета одним реченням</b> (є на початку кожної вкладки).</li>
+      <li><b>Покажи, що працює</b> — відкрий .pkt / запусти демо і коментуй «що зараз відбувається».</li>
+      <li><b>Поясни 2–3 ключові поняття</b> простими словами (маска, AD, OSPF, DORA, гібридне шифрування, PKCE…).</li>
+      <li><b>Відповідай на контрольні питання</b> — у кожній вкладці є готові відповіді.</li>
+      <li><b>Не знаєш точно — покажи, де це в конфігу чи коді.</b> Це завжди сприймається добре.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Як усе пов'язано</h2>
+    <div class="flow">
+      <div style="--c:var(--l1)"><b>1 → 2</b><br>одна мережа /24 → кілька мереж через роутери і статичні маршрути</div>
+      <div style="--c:var(--l3)"><b>2 → 3</b><br>та сама топологія + другий (Gigabit) канал і пріоритети маршрутів</div>
+      <div style="--c:var(--l4)"><b>3 → 4 → 5</b><br>статика → динамічна маршрутизація OSPF, нестандартні маски → + DHCP і DNS</div>
+      <div style="--c:var(--l8)"><b>6 → 7 → 8</b><br>шифрований канал → + строк сесії і хеш → + вхід через Keycloak (OIDC)</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ LAB 1 ============================ -->
+<section class="page" id="l1">
+  <h1>Лаба 1 · Знайомство з Cisco Packet Tracer, елементарна мережа</h1>
+  <p class="lead">Мета: ознайомитись з Packet Tracer, побудувати прості мережі, дослідити ICMP і різницю між хабом та комутатором.</p>
+  <div class="toc"><a href="#l1-par">Одним абзацом</a><a href="#l1-show">Що показати</a><a href="#l1-th">Теорія</a><a href="#l1-q">Контрольні питання</a><a href="#l1-img">Скріншоти</a></div>
+
+  <div class="card" id="l1-par"><h2>Одним абзацом</h2>
+    <p>Усі пристрої в мережі <b>192.168.1.0/24</b>, шлюз <b>192.168.1.1</b> (Router0). Завд. 1: PC0 ↔ Router0 кабелем <b>Cross-Over</b>, ping 192.168.1.1. Завд. 2: 5 PC (192.168.1.100–104) + роутер через комутатор 2960 прямими кабелями. Завд. 3: режим <b>Simulation</b>, PDU PC0 → PC2 — комутатор шле кадр лише в потрібний порт. Завд. 4: додано <b>хаб</b> з PC5, PC6 — хаб розсилає кадр на всі порти.</p>
+  </div>
+
+  <div class="card" id="l1-show"><h2>Що показати викладачу</h2>
+    <ol class="steps">
+      <li>Відкрити <code>Lab1_Task1_PC_Router.pkt</code>: PC0 → Command Prompt → <code>ping 192.168.1.1</code> → 4/4, TTL=255.
+        <div class="say">PC і роутер — різні типи пристроїв з однаковою роллю порту, тому кабель Cross-Over.</div></li>
+      <li>Відкрити <code>Lab1_PacketTracer.pkt</code>: ping з PC0 на роутер (TTL 255) і на PC2 (TTL 128).
+        <div class="say">Комутатор TTL не змінює — він не дивиться в IP-заголовок, працює на 2-му рівні.</div></li>
+      <li>Simulation → Add Simple PDU PC0 → PC2 → Capture/Forward. Клікнути на конверт на комутаторі: задіяні лише рівні 1 і 2 OSI, вихід тільки через Fa0/4.</li>
+      <li>PDU PC1 → PC5: хаб віддає копії і PC5, і PC6; PC6 відкидає кадр (не його MAC). У журналі подій для хаба по два записи одночасно.</li>
+    </ol>
+  </div>
+
+  <div class="card" id="l1-th"><h2>Теорія простими словами</h2>
+    <div class="tw"><table>
+      <tr><th>Пристрій</th><th>Рівень OSI</th><th>Як пересилає</th></tr>
+      <tr><td>Hub (концентратор)</td><td>1 — фізичний</td><td>повторює сигнал на всі порти, крім вхідного; один домен колізій</td></tr>
+      <tr><td>Switch (комутатор)</td><td>2 — канальний</td><td>за таблицею MAC-адрес — тільки в потрібний порт; кожен порт — окремий домен колізій</td></tr>
+      <tr><td>Router (маршрутизатор)</td><td>3 — мережевий</td><td>за IP і таблицею маршрутів між різними мережами; зменшує TTL, не пропускає broadcast</td></tr>
+    </table></div>
+    <h3>Кабелі</h3>
+    <p><b>Straight-Through</b> — між різними пристроями (PC ↔ Switch, Router ↔ Switch). <b>Cross-Over</b> — між однаковими за роллю (PC ↔ Router, Switch ↔ Hub, Switch ↔ Switch).</p>
+    <h3>Кольори індикаторів</h3>
+    <p>Червоний — порт вимкнений (<code>shutdown</code>, у роутера за замовчуванням). Помаранчевий — комутатор ще проходить STP. Зелений — працює.</p>
+    <h3>TTL</h3>
+    <p>Лічильник «життя» пакета; кожен роутер зменшує на 1. Початкові значення: Cisco — 255, Windows — 128. Тому з PC до роутера TTL=255, до іншого PC — 128.</p>
+  </div>
+
+  <div class="card" id="l1-q"><h2>Контрольні питання</h2>
+    <details open><summary>1. Які компоненти мережі ви знаєте?</summary><div>Кінцеві пристрої (PC, ноутбуки, сервери, принтери, IP-телефони), проміжні (хаб, комутатор, маршрутизатор, точка доступу, міжмережевий екран), середовище передачі (вита пара, оптоволокно, радіо) і мережеві адаптери.</div></details>
+    <details><summary>2. Чим Router відрізняється від Switch?</summary><div>Switch — 2-й рівень, пересилає кадри за MAC в одній локальній мережі. Router — 3-й рівень, з'єднує різні мережі, пересилає пакети за IP за таблицею маршрутів, зменшує TTL і не пропускає broadcast між мережами.</div></details>
+    <details><summary>3. Що таке IP-адреса?</summary><div>Логічна адреса вузла на мережевому рівні. IPv4 — 32 біти, чотири числа 0–255 (192.168.1.100); разом з маскою визначає мережу і вузол. Задається вручну або DHCP.</div></details>
+    <details><summary>4. Що таке MAC-адреса?</summary><div>Фізична адреса інтерфейсу на канальному рівні, 48 біт, 12 hex-цифр (у Cisco 00E0.8FD6.2E39). Перші 24 біти — код виробника (OUI). IP → MAC знаходить ARP.</div></details>
+    <details><summary>5. Різниця між Hub і Switch?</summary><div>Хаб повторює сигнал на всі порти, спільний домен колізій. Комутатор запам'ятовує MAC на портах і шле кадр лише адресату. У моїй симуляції: для хаба в журналі два записи одночасно, для комутатора — один.</div></details>
+    <details><summary>6. Як перевірити доступність хоста?</summary><div><code>ping 192.168.1.1</code> (ICMP Echo Request/Reply). Шлях — <code>tracert</code> на PC або <code>traceroute</code> на Cisco.</div></details>
+    <details><summary>7. Як дізнатись свій IP?</summary><div>PC — <code>ipconfig</code> (<code>ipconfig /all</code>), Linux — <code>ip addr</code>, Cisco — <code>show ip interface brief</code>.</div></details>
+  </div>
+
+  <div class="card" id="l1-img"><h2>Скріншоти зі звіту</h2>
+    <div class="shots">
+      <figure><img src="img/n1_1.jpg" loading="lazy" alt=""><figcaption>Рис. 1 — Топологія «PC – Router»</figcaption></figure>
+      <figure><img src="img/n1_2.jpg" loading="lazy" alt=""><figcaption>Рис. 2 — IP-адреса інтерфейсу роутера</figcaption></figure>
+      <figure><img src="img/n1_3.jpg" loading="lazy" alt=""><figcaption>Рис. 3 — IP-адреса PC0</figcaption></figure>
+      <figure><img src="img/n1_4.jpg" loading="lazy" alt=""><figcaption>Рис. 4 — ping до маршрутизатора</figcaption></figure>
+      <figure><img src="img/n1_5.jpg" loading="lazy" alt=""><figcaption>Рис. 5 — Мережа до налаштування</figcaption></figure>
+      <figure><img src="img/n1_6.jpg" loading="lazy" alt=""><figcaption>Рис. 6 — Перевірка зв'язку ping</figcaption></figure>
+      <figure><img src="img/n1_7.jpg" loading="lazy" alt=""><figcaption>Рис. 7 — Пакет на рівнях OSI (Switch0)</figcaption></figure>
+      <figure><img src="img/n1_8.jpg" loading="lazy" alt=""><figcaption>Рис. 8 — Комутатор шле лише адресату</figcaption></figure>
+      <figure><img src="img/n1_9.jpg" loading="lazy" alt=""><figcaption>Рис. 9 — Журнал подій симуляції</figcaption></figure>
+      <figure><img src="img/n1_10.jpg" loading="lazy" alt=""><figcaption>Рис. 10 — Додано Hub і PC5, PC6</figcaption></figure>
+      <figure><img src="img/n1_11.jpg" loading="lazy" alt=""><figcaption>Рис. 11 — Хаб розсилає на всі порти</figcaption></figure>
+      <figure><img src="img/n1_12.jpg" loading="lazy" alt=""><figcaption>Рис. 12 — Розсилка відповіді хабом</figcaption></figure>
+      <figure><img src="img/n1_13.jpg" loading="lazy" alt=""><figcaption>Рис. 13 — Хаб генерує кілька копій</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ LAB 2 ============================ -->
+<section class="page" id="l2">
+  <h1>Лаба 2 · Об'єднання декількох мереж за допомогою маршрутизаторів</h1>
+  <p class="lead">Мета: об'єднати мережі класу C маршрутизаторами, налаштувати статичну маршрутизацію, перевірити ping і tracert.</p>
+  <div class="toc"><a href="#l2-par">Одним абзацом</a><a href="#l2-addr">Адреси</a><a href="#l2-show">Що показати</a><a href="#l2-th">Теорія</a><a href="#l2-q">Контрольні питання</a><a href="#l2-img">Скріншоти</a></div>
+
+  <div class="card" id="l2-par"><h2>Одним абзацом</h2>
+    <p>Мережа PC <b>192.168.1.0/24</b> (R0) і мережа сервера <b>192.168.15.0/24</b> (R1, Server0 .20). Завд. 1: R0–R1 напряму через мережу 192.168.10.0, статичні маршрути в <b>обидва боки</b>. Завд. 2: між ними два проміжні R2, R3 (мережі .10, .11, .12), на кожному — маршрути до обох кінцевих мереж. tracert показує 5 вузлів, TTL падає з 126 до 124.</p>
+  </div>
+
+  <div class="card" id="l2-addr"><h2>Адреси та маршрути</h2>
+    <div class="tw"><table>
+      <tr><th>Пристрій</th><th>Fa0/0</th><th>Fa1/0</th></tr>
+      <tr><td>R0</td><td>192.168.1.1</td><td>192.168.10.1</td></tr>
+      <tr><td>R2 (завд. 2)</td><td>192.168.10.2</td><td>192.168.11.1</td></tr>
+      <tr><td>R3 (завд. 2)</td><td>192.168.11.2</td><td>192.168.12.1</td></tr>
+      <tr><td>R1</td><td>192.168.15.1</td><td>192.168.10.2 (завд. 1) / 192.168.12.2 (завд. 2)</td></tr>
+      <tr><td>PC0 / PC1 / Server0</td><td colspan="2">192.168.1.10 / .11 (шлюз .1) · 192.168.15.20 (шлюз 192.168.15.1)</td></tr>
+    </table></div>
+<pre><span class="c">! Завдання 1</span>
+R0(config)# ip route 192.168.15.0 255.255.255.0 192.168.10.2
+R1(config)# ip route 192.168.1.0  255.255.255.0 192.168.10.1
+<span class="c">! Завдання 2 (через R2, R3)</span>
+R2(config)# ip route 192.168.1.0  255.255.255.0 192.168.10.1
+R2(config)# ip route 192.168.15.0 255.255.255.0 192.168.11.2
+R3(config)# ip route 192.168.1.0  255.255.255.0 192.168.11.1
+R3(config)# ip route 192.168.15.0 255.255.255.0 192.168.12.2
+R1(config)# no ip route 192.168.1.0 255.255.255.0 192.168.10.1
+R1(config)# ip route 192.168.1.0 255.255.255.0 192.168.12.1</pre>
+  </div>
+
+  <div class="card" id="l2-show"><h2>Що показати викладачу</h2>
+    <ol class="steps">
+      <li><code>Lab2_Task1.pkt</code>: R0 → <code>show ip route</code>: C — свої мережі, <b>S</b> 192.168.15.0 via 192.168.10.2.
+        <div class="say">Маршрут потрібен в обидва боки: R0 знає, куди відправити запит, а R1 — куди повернути відповідь.</div></li>
+      <li>PC0: <code>ping 192.168.15.20</code> (перші пакети можуть загубитись через ARP), <code>tracert 192.168.15.20</code> → R0 → R1 → Server0, TTL=126.</li>
+      <li><code>Lab2_Task2.pkt</code>: tracert → 192.168.1.1 → 10.2 → 11.2 → 12.2 → 15.20, TTL=124 (4 роутери).
+        <div class="say">Маршрут на R0 не змінювався, бо R2 отримав ту саму адресу 192.168.10.2, що раніше мав R1.</div></li>
+    </ol>
+  </div>
+
+  <div class="card" id="l2-th"><h2>Теорія простими словами</h2>
+    <p><b>Статичний маршрут</b> — запис, який адміністратор вносить вручну: <code>ip route &lt;мережа&gt; &lt;маска&gt; &lt;next-hop&gt;</code>. Простий і передбачуваний, але не реагує на зміни топології.</p>
+    <p><b>Позначки в show ip route:</b> <b>C</b> — підключена напряму, <b>S</b> — статична, <b>O</b> — OSPF (лаба 4).</p>
+    <p><b>Шлюз за замовчуванням</b> — куди PC шле все, що не в його мережі (інтерфейс свого роутера).</p>
+    <p><b>Чому TTL 126 → 124?</b> Windows починає з 128, кожен роутер віднімає 1: 2 роутери → 126, 4 роутери → 124.</p>
+  </div>
+
+  <div class="card" id="l2-q"><h2>Контрольні питання</h2>
+    <details open><summary>1. Що таке безкласова маршрутизація?</summary><div>CIDR — межу між мережею і вузлом визначає не клас (A, B, C), а довільна маска-префікс (192.168.1.0/24, 10.0.0.0/22). Дозволяє економно ділити адреси й об'єднувати мережі в один запис таблиці маршрутів.</div></details>
+    <details><summary>2. Ідентифікатор мережі для 192.168.11.12/24?</summary><div>/24 = 255.255.255.0 → <b>192.168.11.0</b>.</div></details>
+    <details><summary>3. Як визначається ідентифікатор мережі?</summary><div>Побітове AND IP-адреси і маски: біти мережі зберігаються, біти вузла обнуляються. 192.168.11.12 AND 255.255.255.0 = 192.168.11.0.</div></details>
+    <details><summary>4. Опишіть механізм об'єднання двох мереж.</summary><div>Кожна мережа підключена до свого роутера (його інтерфейс — шлюз вузлів). Роутери з'єднуються через окрему мережу. На кожному роутері додається маршрут до віддаленої мережі через сусідній роутер — в обох напрямках.</div></details>
+    <details><summary>5. Яка команда показує детальний маршрут пакета?</summary><div><code>tracert</code> (Windows/PT) або <code>traceroute</code> (Cisco) — показує всі проміжні роутери і час відповіді кожного.</div></details>
+  </div>
+
+  <div class="card" id="l2-img"><h2>Скріншоти зі звіту</h2>
+    <div class="shots">
+      <figure><img src="img/n2_1.jpg" loading="lazy" alt=""><figcaption>Рис. 1 — Топологія завдання 1</figcaption></figure>
+      <figure><img src="img/n2_2.jpg" loading="lazy" alt=""><figcaption>Рис. 2 — Інтерфейс Fa1/0 на R0</figcaption></figure>
+      <figure><img src="img/n2_3.jpg" loading="lazy" alt=""><figcaption>Рис. 3 — IP-адреса Server0</figcaption></figure>
+      <figure><img src="img/n2_4.jpg" loading="lazy" alt=""><figcaption>Рис. 4 — Статичний маршрут на R1</figcaption></figure>
+      <figure><img src="img/n2_5.jpg" loading="lazy" alt=""><figcaption>Рис. 5 — show ip route на R0</figcaption></figure>
+      <figure><img src="img/n2_6.jpg" loading="lazy" alt=""><figcaption>Рис. 6 — ping і tracert до сервера</figcaption></figure>
+      <figure><img src="img/n2_7.jpg" loading="lazy" alt=""><figcaption>Рис. 7 — Топологія з R2, R3</figcaption></figure>
+      <figure><img src="img/n2_8.jpg" loading="lazy" alt=""><figcaption>Рис. 8 — Маршрути R2</figcaption></figure>
+      <figure><img src="img/n2_9.jpg" loading="lazy" alt=""><figcaption>Рис. 9 — Маршрути R3</figcaption></figure>
+      <figure><img src="img/n2_10.jpg" loading="lazy" alt=""><figcaption>Рис. 10 — Оновлений маршрут R1</figcaption></figure>
+      <figure><img src="img/n2_11.jpg" loading="lazy" alt=""><figcaption>Рис. 11 — tracert через проміжні роутери</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ LAB 3 ============================ -->
+<section class="page" id="l3">
+  <h1>Лаба 3 · Резервний маршрут і пріоритетні маршрути</h1>
+  <p class="lead">Мета: побудувати резервний маршрут між двома мережами на базі Gigabit Ethernet і налаштувати пріоритизацію маршрутів.</p>
+  <div class="toc"><a href="#l3-par">Одним абзацом</a><a href="#l3-cfg">Конфіг</a><a href="#l3-show">Що показати</a><a href="#l3-th">Теорія</a><a href="#l3-q">Контрольні питання</a><a href="#l3-img">Скріншоти</a></div>
+
+  <div class="card" id="l3-par"><h2>Одним абзацом</h2>
+    <p>Топологія з ЛР2 + прямий <b>Gigabit</b>-канал R0–R1 (модуль <b>PT-ROUTER-NM-1CGE</b>, мережа <b>192.168.13.0</b>: R0 .1, R1 .2, інтерфейс Gi6/0). Спочатку два статичні маршрути [1/0] рівноцінні → балансування, TTL чергується 124/126, шлях непередбачуваний. Потім задано <b>адміністративну відстань</b>: на R0 до сервера — через Gigabit з AD <b>4</b>, через R2/R3 з AD <b>8</b>; на R1 назад — через R3/R2 з AD 4, через Gigabit з AD 8. Туди йде по Gigabit, назад — по FastEthernet. Після <code>shutdown</code> Gi6/0 вмикається резервний маршрут [8/0].</p>
+  </div>
+
+  <div class="card" id="l3-cfg"><h2>Конфіг</h2>
+<pre>R0(config)# interface GigabitEthernet6/0
+R0(config-if)# ip address 192.168.13.1 255.255.255.0
+R0(config-if)# no shutdown
+R0(config)# no ip route 192.168.15.0 255.255.255.0 192.168.10.2
+R0(config)# no ip route 192.168.15.0 255.255.255.0 192.168.13.2
+R0(config)# ip route 192.168.15.0 255.255.255.0 192.168.13.2 4   <span class="c">! основний — Gigabit</span>
+R0(config)# ip route 192.168.15.0 255.255.255.0 192.168.10.2 8   <span class="c">! резерв — через R2, R3</span>
+
+R1(config)# interface GigabitEthernet6/0
+R1(config-if)# ip address 192.168.13.2 255.255.255.0
+R1(config-if)# no shutdown
+R1(config)# ip route 192.168.1.0 255.255.255.0 192.168.12.1 4    <span class="c">! назад через R3, R2</span>
+R1(config)# ip route 192.168.1.0 255.255.255.0 192.168.13.1 8</pre>
+    <p>Модуль ставиться тільки при <b>вимкненому</b> роутері (вкладка Physical → кнопка живлення).</p>
+  </div>
+
+  <div class="card" id="l3-show"><h2>Що показати викладачу</h2>
+    <ol class="steps">
+      <li><code>Lab3.pkt</code>, R0 → <code>show ip route</code>: до 192.168.15.0 один маршрут <b>[4/0] via 192.168.13.2</b>.
+        <div class="say">Маршрут з AD 8 у таблиці не видно, поки працює основний — це плаваючий статичний маршрут.</div></li>
+      <li>PC0: <code>tracert 192.168.15.20</code> → 192.168.1.1 → 192.168.12.2 → 192.168.15.20 (3 переходи).
+        <div class="say">Другий вузол відповідає з адреси 192.168.12.2: R1 шле свою ICMP-відповідь маршрутом з AD 4 через R3 — тобто туди трафік іде по Gigabit, а назад по FastEthernet.</div></li>
+      <li>R0: <code>interface Gi6/0</code> → <code>shutdown</code> → <code>show ip route</code>: тепер [8/0] via 192.168.10.2. tracert іде через R2 і R3, зв'язок не перервався.</li>
+      <li><code>no shutdown</code> — маршрут [4/0] повертається.</li>
+    </ol>
+  </div>
+
+  <div class="card" id="l3-th"><h2>Теорія простими словами</h2>
+    <p><b>Адміністративна відстань (AD)</b> — «довіра» до джерела маршруту, менше = краще. Для статичного маршруту її можна задати останнім параметром <code>ip route</code> (1–255).</p>
+    <div class="tw"><table>
+      <tr><th>Джерело</th><th>AD</th></tr>
+      <tr><td>Connected</td><td>0</td></tr><tr><td>Static</td><td>1</td></tr><tr><td>EIGRP (внутр.)</td><td>90</td></tr>
+      <tr><td>OSPF</td><td>110</td></tr><tr><td>RIP</td><td>120</td></tr><tr><td>EIGRP (зовн.)</td><td>170</td></tr>
+    </table></div>
+    <p><b>[4/0]</b> у таблиці — це [AD / метрика].</p>
+    <p><b>Однакові AD і метрика</b> → обидва маршрути в таблиці, трафік ділиться (equal-cost load balancing) — тому до налаштування TTL чергувався 124/126.</p>
+  </div>
+
+  <div class="card" id="l3-q"><h2>Контрольні питання</h2>
+    <details open><summary>1. Що таке резервний маршрут?</summary><div>Додатковий шлях до тієї самої мережі, який не використовується, поки працює основний, і вмикається автоматично при його відмові. У статиці задається з більшою AD, ніж основний.</div></details>
+    <details><summary>2. Які критерії використовує роутер при виборі маршруту?</summary><div>По черзі: 1) найдовший збіг префікса (/27 краще за /24); 2) адміністративна відстань (менша краще); 3) метрика (hops у RIP, cost в OSPF); 4) при рівності — балансування між усіма.</div></details>
+    <details><summary>3. Як встановити пріоритет на маршрут?</summary><div>Останнім параметром: <code>ip route &lt;мережа&gt; &lt;маска&gt; &lt;next-hop&gt; &lt;AD 1-255&gt;</code>. Менше значення — вищий пріоритет. Маршрут з більшою AD — floating static route, з'являється лише коли основний зник.</div></details>
+  </div>
+
+  <div class="card" id="l3-img"><h2>Скріншоти зі звіту</h2>
+    <div class="shots">
+      <figure><img src="img/n3_1.jpg" loading="lazy" alt=""><figcaption>Рис. 1 — Топологія з Gigabit-каналом R0–R1</figcaption></figure>
+      <figure><img src="img/n3_2.jpg" loading="lazy" alt=""><figcaption>Рис. 2 — Модуль NM-1CGE у R0</figcaption></figure>
+      <figure><img src="img/n3_3.jpg" loading="lazy" alt=""><figcaption>Рис. 3 — Два маршрути [1/0]</figcaption></figure>
+      <figure><img src="img/n3_4.jpg" loading="lazy" alt=""><figcaption>Рис. 4 — tracert до налаштування</figcaption></figure>
+      <figure><img src="img/n3_5.jpg" loading="lazy" alt=""><figcaption>Рис. 5 — R0: AD 4 і 8</figcaption></figure>
+      <figure><img src="img/n3_6.jpg" loading="lazy" alt=""><figcaption>Рис. 6 — R1: AD 4 і 8</figcaption></figure>
+      <figure><img src="img/n3_7.jpg" loading="lazy" alt=""><figcaption>Рис. 7 — tracert через Gigabit</figcaption></figure>
+      <figure><img src="img/n3_8.jpg" loading="lazy" alt=""><figcaption>Рис. 8 — Після shutdown: резерв [8/0]</figcaption></figure>
+      <figure><img src="img/n3_9.jpg" loading="lazy" alt=""><figcaption>Рис. 9 — tracert обхідним шляхом</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ LAB 4 ============================ -->
+<section class="page" id="l4">
+  <h1>Лаба 4 · Підмережі з нестандартними масками, OSPF</h1>
+  <p class="lead">Мета: розбити мережу на підмережі, розрахувати їх параметри та налаштувати OSPF у мережі з кількох маршрутизаторів.</p>
+  <div class="toc"><a href="#l4-par">Одним абзацом</a><a href="#l4-plan">Адресний план</a><a href="#l4-show">Що показати</a><a href="#l4-th">Теорія</a><a href="#l4-q">Контрольні питання</a><a href="#l4-img">Скріншоти</a></div>
+
+  <div class="card" id="l4-par"><h2>Одним абзацом</h2>
+    <p>Блок <b>10.10.10.0/24</b> розбито: LAN1 /27 (30 вузлів, Router0, PC0–PC2), LAN2 /28 (14, Router1, Laptop0–1, PC3), LAN3 /29 (6, Router2, Server0, PC4) і три канали /30 між роутерами. Роутери в <b>кільці</b>: R0–R1 і R1–R2 FastEthernet, R0–R2 <b>Gigabit</b> (модулі NM-1CGE, у R1 — NM-1CFE). Спочатку ping між мережами не йде (Destination host unreachable). Після <b>OSPF area 0</b> — сусіди FULL, маршрути <b>O</b>, ping проходить, а до LAN3 трафік іде через Gigabit (менший cost). Наприкінці <code>passive-interface Fa0/0</code> прибрав Hello-пакети в бік PC.</p>
+  </div>
+
+  <div class="card" id="l4-plan"><h2>Адресний план</h2>
+    <div class="tw"><table>
+      <tr><th>Підмережа</th><th>Адреса</th><th>Маска</th><th>Wildcard</th><th>Вузли</th><th>Шлюз / адреси роутерів</th></tr>
+      <tr><td>LAN1 (Router0)</td><td>10.10.10.0/27</td><td>255.255.255.224</td><td>0.0.0.31</td><td>30</td><td>.1</td></tr>
+      <tr><td>LAN2 (Router1)</td><td>10.10.10.32/28</td><td>255.255.255.240</td><td>0.0.0.15</td><td>14</td><td>.33</td></tr>
+      <tr><td>LAN3 (Router2)</td><td>10.10.10.48/29</td><td>255.255.255.248</td><td>0.0.0.7</td><td>6</td><td>.49</td></tr>
+      <tr><td>R0–R1</td><td>10.10.10.56/30</td><td>255.255.255.252</td><td>0.0.0.3</td><td>2</td><td>R0 .57 · R1 .58</td></tr>
+      <tr><td>R1–R2</td><td>10.10.10.60/30</td><td>255.255.255.252</td><td>0.0.0.3</td><td>2</td><td>R1 .61 (Fa6/0) · R2 .62</td></tr>
+      <tr><td>R0–R2 (Gigabit)</td><td>10.10.10.64/30</td><td>255.255.255.252</td><td>0.0.0.3</td><td>2</td><td>R0 .65 · R2 .66</td></tr>
+    </table></div>
+<pre>Router0(config)# router ospf 1
+Router0(config-router)# router-id 1.1.1.1
+Router0(config-router)# network 10.10.10.0  0.0.0.31 area 0
+Router0(config-router)# network 10.10.10.56 0.0.0.3  area 0
+Router0(config-router)# network 10.10.10.64 0.0.0.3  area 0
+Router0(config-router)# passive-interface FastEthernet0/0
+<span class="c">! Router1: id 2.2.2.2, мережі .32/0.0.0.15, .56/0.0.0.3, .60/0.0.0.3</span>
+<span class="c">! Router2: id 3.3.3.3, мережі .48/0.0.0.7, .60/0.0.0.3, .64/0.0.0.3</span></pre>
+  </div>
+
+  <div class="card" id="l4-show"><h2>Що показати викладачу</h2>
+    <ol class="steps">
+      <li><code>Lab4_Task1.pkt</code> — три ізольовані LAN: ping всередині працює. На схемі біля кожної LAN блок Network information.</li>
+      <li><code>Lab4.pkt</code>, Router2: <code>show ip ospf neighbor</code> — два сусіди FULL; <code>show ip route</code> — маршрути <b>O</b> [110/…].
+        <div class="say">OSPF сам знайшов сусідів через Hello і порахував найкоротші шляхи алгоритмом Дейкстри; статичних маршрутів немає.</div></li>
+      <li>PC0: <code>ping 10.10.10.51</code>, <code>tracert 10.10.10.51</code> → через 10.10.10.66 (Gigabit).
+        <div class="say">Gigabit має менший cost, ніж два FastEthernet-переходи через Router1, тому OSPF обрав його.</div></li>
+      <li><code>show ip protocols</code> → Passive Interface(s): Fa0/0. У Simulation (фільтр OSPF) Hello більше не йдуть до PC.</li>
+    </ol>
+  </div>
+
+  <div class="card" id="l4-th"><h2>Теорія простими словами</h2>
+    <h3>Як рахувати підмережу (приклад 10.10.10.40/28)</h3>
+    <ul>
+      <li>Маска /28 = 255.255.255.<b>240</b> (11110000).</li>
+      <li><b>Network</b> = IP AND маска: 40 (00101000) AND 240 → 32 → 10.10.10.32.</li>
+      <li><b>Wildcard</b> = NOT маска = 0.0.0.15.</li>
+      <li><b>Broadcast</b> = Network OR Wildcard = 10.10.10.47.</li>
+      <li><b>HostMin</b> = .33, <b>HostMax</b> = .46, <b>вузлів</b> = 2<sup>4</sup> − 2 = 14.</li>
+    </ul>
+    <h3>OSPF коротко</h3>
+    <ul>
+      <li>Link-state протокол; Hello на 224.0.0.5 → сусіди → обмін LSA → однакова LSDB (карта області).</li>
+      <li>Алгоритм Дейкстри (SPF) → найкоротші шляхи. <b>Cost</b> = 10<sup>8</sup> / bandwidth (FastEthernet = 1).</li>
+      <li>Area 0 — магістральна; на Ethernet обирається DR/BDR (224.0.0.6). AD = 110.</li>
+      <li><b>passive-interface</b> — мережа оголошується, але Hello на цей інтерфейс не шлються.</li>
+    </ul>
+  </div>
+
+  <div class="card" id="l4-q"><h2>Контрольні питання</h2>
+    <details open><summary>1. Як розрахувати Network, Wildcard, Broadcast, HostMin, HostMax, к-сть вузлів?</summary><div>Network = IP AND маска; Wildcard = NOT маска; Broadcast = Network OR Wildcard; HostMin = Network + 1; HostMax = Broadcast − 1; вузлів = 2<sup>h</sup> − 2 (h — нулі маски). Для 10.10.10.40/28: .32, 0.0.0.15, .47, .33, .46, 14.</div></details>
+    <details><summary>2. Принцип дії OSPF</summary><div>Протокол стану каналів у межах автономної системи. Hello (224.0.0.5) → сусідство (збігаються area, таймери Hello/Dead, тип мережі, автентифікація) → обмін базами → FULL. На Ethernet — вибори DR/BDR. Кожен розсилає LSA, усі мають однакову LSDB, SPF (Дейкстра) будує дерево шляхів. Cost = 10<sup>8</sup>/bandwidth. Області: area 0 — магістраль. AD = 110, збіжність швидша за RIP.</div></details>
+    <details><summary>Чому для каналу між роутерами /30?</summary><div>Потрібно рівно 2 адреси вузлів; /30 дає 4 адреси − мережа − broadcast = 2. Нічого не марнується.</div></details>
+    <details><summary>Що таке router-id?</summary><div>Унікальний 32-бітний ідентифікатор роутера в OSPF (записується як IP). Задано вручну 1.1.1.1, 2.2.2.2, 3.3.3.3, щоб було видно в <code>show ip ospf neighbor</code>.</div></details>
+  </div>
+
+  <div class="card" id="l4-img"><h2>Скріншоти зі звіту</h2>
+    <div class="shots">
+      <figure><img src="img/n4_1.jpg" loading="lazy" alt=""><figcaption>Рис. 1 — Три ізольовані підмережі</figcaption></figure>
+      <figure><img src="img/n4_2.jpg" loading="lazy" alt=""><figcaption>Рис. 2 — Зв'язок у LAN1</figcaption></figure>
+      <figure><img src="img/n4_3.jpg" loading="lazy" alt=""><figcaption>Рис. 3 — Зв'язок у LAN2</figcaption></figure>
+      <figure><img src="img/n4_4.jpg" loading="lazy" alt=""><figcaption>Рис. 4 — Зв'язок у LAN3</figcaption></figure>
+      <figure><img src="img/n4_5.jpg" loading="lazy" alt=""><figcaption>Рис. 5 — Три роутери в кільці</figcaption></figure>
+      <figure><img src="img/n4_6.jpg" loading="lazy" alt=""><figcaption>Рис. 6 — Ping до OSPF: unreachable</figcaption></figure>
+      <figure><img src="img/n4_7.jpg" loading="lazy" alt=""><figcaption>Рис. 7 — OSPF на Router0</figcaption></figure>
+      <figure><img src="img/n4_8.jpg" loading="lazy" alt=""><figcaption>Рис. 8 — Сусіди FULL, маршрути Router2</figcaption></figure>
+      <figure><img src="img/n4_9.jpg" loading="lazy" alt=""><figcaption>Рис. 9 — Маршрути OSPF на Router0</figcaption></figure>
+      <figure><img src="img/n4_10.jpg" loading="lazy" alt=""><figcaption>Рис. 10 — Ping після OSPF</figcaption></figure>
+      <figure><img src="img/n4_11.jpg" loading="lazy" alt=""><figcaption>Рис. 11 — Hello до PC (до passive)</figcaption></figure>
+      <figure><img src="img/n4_12.jpg" loading="lazy" alt=""><figcaption>Рис. 12 — passive-interface на Router0</figcaption></figure>
+      <figure><img src="img/n4_13.jpg" loading="lazy" alt=""><figcaption>Рис. 13 — Після passive-interface</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ LAB 5 ============================ -->
+<section class="page" id="l5">
+  <h1>Лаба 5 · Налаштування DHCP-сервера та DNS</h1>
+  <p class="lead">Мета: навчитись налаштовувати DHCP та DNS сервери; відпрацювати проектування мереж з попередніх лаб.</p>
+  <div class="toc"><a href="#l5-par">Одним абзацом</a><a href="#l5-show">Що показати</a><a href="#l5-topo">Адреси</a><a href="#l5-th">Теорія</a><a href="#l5-q">Контрольні питання</a><a href="#l5-img">Скріншоти</a></div>
+
+  <div class="card" id="l5-par"><h2>Одним абзацом</h2>
+    <p>П'ять підмереж 172.16.x.0 з масками <b>/27, /29, /30, /28</b>, три роутери PT8200 з <b>OSPF</b> (area 0, пасивні інтерфейси до кінцевих вузлів). DHCP-сервер у <b>іншій мережі</b> (172.16.30.2), тому на Router1 <code>ip helper-address 172.16.30.2</code> — DHCP relay. DNS-сервер (172.16.50.2) має A-запис <code>www.siketin-lab5.ua → 172.16.10.3</code> (веб-сервер), сайт відкривається з PC за ім'ям.</p>
+  </div>
+
+  <div class="card" id="l5-show"><h2>Що показати викладачу</h2>
+    <ol class="steps">
+      <li><code>Lab5.pkt</code> — топологія: LAN1 (5 клієнтів + принтер + веб) — Router1 — Router2 (DHCP) і Router3 (DNS). Почекати, поки OSPF зійдеться (Fast Forward Time).
+        <div class="say">Маски під кількість вузлів: /27 на LAN1 — 30 адрес із запасом, /29 під DHCP-сервер, /30 на з'єднання роутерів, /28 під DNS.</div></li>
+      <li>Router1: <code>show ip ospf neighbor</code>, <code>show ip route</code> (маршрути O), <code>show run</code> → <code>ip helper-address</code>.
+        <div class="say">Роутер не пропускає broadcast, тому ip helper-address перетворює DHCPDISCOVER на unicast до 172.16.30.2.</div></li>
+      <li>DHCP-server → Services → DHCP: пул <code>LAN1-172.16.10.0-27</code>, шлюз .1, DNS 172.16.50.2, старт .10, 20 адрес.
+        <div class="say">.1–.9 залишив під статику: шлюз .1, принтер .2, веб .3 — щоб не було конфлікту.</div></li>
+      <li>PC0 → IP Configuration → DHCP: адреса з пулу, маска /27, шлюз, DNS.</li>
+      <li>DNS-server → Services → DNS: A-запис.</li>
+      <li>PC0: <code>ping www.siketin-lab5.ua</code> → 172.16.10.3; Web Browser → сайт відкривається.</li>
+    </ol>
+  </div>
+
+  <div class="card" id="l5-topo"><h2>Адреси</h2>
+    <div class="tw"><table>
+      <tr><th>Мережа</th><th>Адреса</th><th>Маска</th><th>Wildcard</th><th>Вузлів</th></tr>
+      <tr><td>LAN1 (клієнти DHCP)</td><td>172.16.10.0/27</td><td>255.255.255.224</td><td>0.0.0.31</td><td>30</td></tr>
+      <tr><td>Router1 – Router2</td><td>172.16.20.0/30</td><td>255.255.255.252</td><td>0.0.0.3</td><td>2</td></tr>
+      <tr><td>Мережа DHCP-сервера</td><td>172.16.30.0/29</td><td>255.255.255.248</td><td>0.0.0.7</td><td>6</td></tr>
+      <tr><td>Router1 – Router3</td><td>172.16.40.0/30</td><td>255.255.255.252</td><td>0.0.0.3</td><td>2</td></tr>
+      <tr><td>Мережа DNS-сервера</td><td>172.16.50.0/28</td><td>255.255.255.240</td><td>0.0.0.15</td><td>14</td></tr>
+    </table></div>
+    <p>DHCP-server 172.16.30.2 · DNS-server 172.16.50.2 · Printer0 172.16.10.2 · Web-server 172.16.10.3 · PC0–PC2, Laptop0–1 — DHCP (.10–.29).</p>
+<pre>interface GigabitEthernet0/0/0
+ ip address 172.16.10.1 255.255.255.224
+ ip helper-address 172.16.30.2          <span class="c">! DHCP relay</span>
+interface GigabitEthernet0/0/2
+ ip address 172.16.40.1 255.255.255.252 <span class="c">! SFP-слот → мідний модуль GLC-T</span>
+router ospf 1
+ router-id 1.1.1.1
+ network 172.16.10.0 0.0.0.31 area 0
+ network 172.16.20.0 0.0.0.3 area 0
+ network 172.16.40.0 0.0.0.3 area 0
+ passive-interface GigabitEthernet0/0/0</pre>
+  </div>
+
+  <div class="card" id="l5-th"><h2>Теорія простими словами</h2>
+    <p><b>DHCP (DORA)</b>: клієнт broadcast-ом <b>Discover</b> → сервер <b>Offer</b> → клієнт <b>Request</b> → сервер <b>Acknowledge</b>. Видає IP, маску, шлюз, DNS в оренду (lease).</p>
+    <p><b>DHCP relay</b>: broadcast не проходить крізь роутер; <code>ip helper-address</code> ловить його і шле unicast на сервер. За полем giaddr (172.16.10.1) сервер обирає пул.</p>
+    <p><b>DNS</b> — ім'я → IP. A — IPv4, AAAA — IPv6, PTR — зворотний, CNAME — псевдонім.</p>
+    <p><b>Перший ping «timed out»</b> — йде ARP. TTL=126 — два роутери на шляху.</p>
+  </div>
+
+  <div class="card" id="l5-q"><h2>Контрольні питання</h2>
+    <details open><summary>1. Яку задачу вирішує DHCP-сервер?</summary><div>Автоматично видає IP, маску, шлюз, DNS в оренду з пулу за схемою DORA. Прибирає ручне налаштування і конфлікти. Якщо сервер в іншій мережі — через <code>ip helper-address</code> (relay).</div></details>
+    <details><summary>2. Яку задачу вирішує DNS-сервер?</summary><div>Перетворює імена на IP (A, AAAA) і навпаки (PTR). Користувач звертається за ім'ям; при зміні адреси сервера досить оновити запис.</div></details>
+    <details><summary>3. Чи можна поставити статичну IP з пулу DHCP?</summary><div>Технічно так, але DHCP може видати ту саму адресу іншому → конфлікт. Правильно: статика поза пулом (як у мене), <code>ip dhcp excluded-address</code> або резервування за MAC.</div></details>
+    <details><summary>Навіщо модуль GLC-T?</summary><div>У PT8200 порти Gi0/0/2–3 — SFP. Для мідного з'єднання з Router3 у слот вставлено GLC-T (роутер вимикався).</div></details>
+  </div>
+
+  <div class="card" id="l5-img"><h2>Скріншоти зі звіту</h2>
+    <div class="shots">
+      <figure><img src="img/n5_1.jpg" loading="lazy" alt=""><figcaption>Рис. 1 — Топологія ЛР5</figcaption></figure>
+      <figure><img src="img/n5_2.jpg" loading="lazy" alt=""><figcaption>Рис. 2 — Router1: OSPF-сусіди, маршрути O</figcaption></figure>
+      <figure><img src="img/n5_3.jpg" loading="lazy" alt=""><figcaption>Рис. 3 — Ping з DHCP-сервера до принтера</figcaption></figure>
+      <figure><img src="img/n5_4.jpg" loading="lazy" alt=""><figcaption>Рис. 4 — Пул DHCP</figcaption></figure>
+      <figure><img src="img/n5_5.jpg" loading="lazy" alt=""><figcaption>Рис. 5 — PC0 отримав адресу по DHCP</figcaption></figure>
+      <figure><img src="img/n5_6.jpg" loading="lazy" alt=""><figcaption>Рис. 6 — Статична IP веб-сервера</figcaption></figure>
+      <figure><img src="img/n5_7.jpg" loading="lazy" alt=""><figcaption>Рис. 7 — HTTP на веб-сервері</figcaption></figure>
+      <figure><img src="img/n5_8.jpg" loading="lazy" alt=""><figcaption>Рис. 8 — A-запис DNS</figcaption></figure>
+      <figure><img src="img/n5_9.jpg" loading="lazy" alt=""><figcaption>Рис. 9 — Ping за доменним ім'ям</figcaption></figure>
+      <figure><img src="img/n5_10.jpg" loading="lazy" alt=""><figcaption>Рис. 10 — Сайт у браузері PC0</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ LAB 6 ============================ -->
+<section class="page" id="l6">
+  <h1>Лаба 6 · Розподілена система з шифрованим каналом</h1>
+  <p class="lead">Мета: практичні навички роботи з асиметричним (RSA) та симетричним (AES) шифруванням.</p>
+  <div class="toc"><a href="#l6-par">Одним абзацом</a><a href="#l6-run">Запуск</a><a href="#l6-show">Що показати</a><a href="#l6-th">Теорія</a><a href="#l6-code">Де що в коді</a><a href="#l6-q">Питання</a><a href="#l6-img">Скріншоти</a></div>
+
+  <div class="card" id="l6-par"><h2>Одним абзацом</h2>
+    <p>Web API на <b>FastAPI</b> + консольний клієнт. Клієнт бере в сервера <b>публічний RSA-ключ</b> (номер пари — у заголовку <code>x-rsa-id</code>), генерує <b>AES-ключ + IV</b>, шифрує їх RSA і створює сесію (<code>POST /api/sessions</code>). Повідомлення шифруються <b>AES</b> і йдуть із <code>x-session-id</code>; сервер відповідає «&lt;текст&gt;. Received: &lt;дата&gt;», теж зашифровано. Спільний пакет <code>shared/securecrypto</code> (RsaService, AesService). Swagger, Docker, CI у GitHub Actions.</p>
+  </div>
+
+  <div class="card" id="l6-run"><h2>Запуск</h2>
+<pre><span class="c"># папка lab6-secure-channel (PowerShell)</span>
+python -m venv .venv; .venv\Scripts\activate
+pip install -r requirements-dev.txt
+
+<span class="c"># вікно 1 — сервер</span>
+cd server; uvicorn app.main:app --port 8000
+<span class="c"># вікно 2 — клієнт (з кореня)</span>
+python client/client.py --server http://localhost:8000
+<span class="c"># або в Docker</span>
+docker compose up --build</pre>
+    <p>Swagger: <code>http://localhost:8000/swagger</code>.</p>
+  </div>
+
+  <div class="card" id="l6-show"><h2>Що показати викладачу</h2>
+    <ol class="steps">
+      <li><b>Swagger</b> — усі ендпоінти, коди 201/400/404.
+        <div class="say">При старті сервер генерує 10 пар RSA-ключів і тримає їх у пам'яті під номерами.</div></li>
+      <li><b>Клієнт</b>: ввести «Привіт, сервере!» — у лозі x-rsa-id, сесія UUID, шифротексти, розшифрована відповідь.
+        <div class="say">RSA повільний і шифрує мало даних, тому ним передається лише AES-ключ, а повідомлення — швидким AES. Це гібридне шифрування, як у TLS.</div></li>
+      <li><b>Код</b>: <code>shared/securecrypto</code> — RSA-OAEP-SHA256, AES-256-CBC + PKCS#7.</li>
+      <li><b>CI</b>: job test → job docker (збірка + smoke-тест <code>/health</code>).</li>
+    </ol>
+    <div class="tw"><table>
+      <tr><th>Метод</th><th>Endpoint</th><th>Що робить</th></tr>
+      <tr><td>POST</td><td>/api/crypto-keys/generate/rsa-keys</td><td>нова пара RSA → id (201, 400)</td></tr>
+      <tr><td>GET</td><td>/api/crypto-keys/rsa-public-key/{id}</td><td>публічний ключ (200, 404)</td></tr>
+      <tr><td>GET</td><td>/api/crypto-keys/rsa-public-key</td><td>ключ випадкової пари, номер у <code>x-rsa-id</code></td></tr>
+      <tr><td>POST</td><td>/api/sessions</td><td><code>x-rsa-id</code>; тіло RSA({sessionId, key, iv})</td></tr>
+      <tr><td>POST</td><td>/api/messages</td><td><code>x-session-id</code>; тіло AES(текст)</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card" id="l6-th"><h2>Теорія простими словами</h2>
+    <p><b>Симетричне (AES)</b> — один ключ шифрує і розшифровує, швидке, але ключ треба передати. <b>Асиметричне (RSA)</b> — публічний шифрує, приватний розшифровує; повільне. <b>Гібрид</b> — RSA для ключа, AES для даних.</p>
+    <div class="tw"><table>
+      <tr><td>RSA</td><td>2048 біт, e = 65537, <b>OAEP + SHA-256</b>; ключі base64(DER)</td></tr>
+      <tr><td>AES</td><td>ключ <b>256 біт</b>, IV 128 біт, <b>CBC</b>, <b>PKCS#7</b>; <code>os.urandom</code></td></tr>
+    </table></div>
+    <p><b>Base64</b> — кодування байтів у текст для JSON (не шифрування). <b>IV</b> — щоб однаковий текст давав різний шифротекст. <b>Padding</b> — доповнення до блоку 16 байт. <b>OAEP</b> додає випадковість у RSA.</p>
+    <p><b>Обмеження:</b> немає автентифікації сервера (MITM-підміна ключа можлива; в реальності — TLS і сертифікати); CBC без MAC не гарантує цілісності (додано в ЛР7); усе в пам'яті.</p>
+  </div>
+
+  <div class="card" id="l6-code"><h2>Де що в коді</h2>
+    <div class="tw"><table>
+      <tr><td><code>shared/securecrypto</code></td><td>RsaService, AesService</td></tr>
+      <tr><td><code>server/app/main.py</code></td><td>ендпоінти, генерація 10 пар при старті</td></tr>
+      <tr><td><code>server/app/storage.py</code></td><td>in-memory ключі й сесії</td></tr>
+      <tr><td><code>client/client.py</code></td><td><code>send()</code> — кроки sequence-діаграми</td></tr>
+      <tr><td><code>Dockerfile</code>, <code>.github/workflows/ci.yml</code></td><td>python:3.12-slim; CI test → docker → smoke</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card" id="l6-q"><h2>Питання, які можуть поставити</h2>
+    <details open><summary>Чому не шифрувати все RSA?</summary><div>RSA повільний і з OAEP-SHA256 при 2048 бітах шифрує максимум ~190 байт. AES швидкий і без обмеження довжини.</div></details>
+    <details><summary>Де приватний ключ?</summary><div>Тільки на сервері, у пам'яті. Клієнт отримує лише публічний.</div></details>
+    <details><summary>Що буде при сміттєвих даних у /api/sessions?</summary><div>400 «Invalid session payload». Невідомий x-rsa-id — 404.</div></details>
+    <details><summary>Кодування vs шифрування?</summary><div>Base64 — без ключа, будь-хто розкодує. Шифрування потребує ключа.</div></details>
+  </div>
+
+  <div class="card" id="l6-img"><h2>Скріншоти зі звіту</h2>
+    <div class="shots">
+      <figure><img src="img/n6_1.jpg" loading="lazy" alt=""><figcaption>Рис. 1 — Swagger UI</figcaption></figure>
+      <figure><img src="img/n6_2.jpg" loading="lazy" alt=""><figcaption>Рис. 2 — Успішний CI у GitHub Actions</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ LAB 7 ============================ -->
+<section class="page" id="l7">
+  <h1>Лаба 7 · Термін дії сесій і перевірка цілісності (SHA-256)</h1>
+  <p class="lead">Мета: практичні навички роботи з цифровим підписом даних. Розвиток системи з ЛР6.</p>
+  <div class="toc"><a href="#l7-par">Одним абзацом</a><a href="#l7-run">Запуск</a><a href="#l7-show">Що показати</a><a href="#l7-th">Теорія</a><a href="#l7-code">Де що в коді</a><a href="#l7-q">Питання</a><a href="#l7-img">Скріншоти</a></div>
+
+  <div class="card" id="l7-par"><h2>Одним абзацом</h2>
+    <p>Сесія — об'єкт <code>Session</code> з <b>CreatedAt, ExpiredAt, IsValid</b>; ExpiredAt = now(UTC) + <code>SESSION_EXPIRES_IN_MINUTES</code> (за замовчуванням 1). Перевірка — у залежності <code>valid_session</code> (аналог action filter): немає → <b>404</b>, прострочена → <b>440</b>. Клієнт на 440 сам робить нову сесію і повторює дані. Цілісність: <code>{"data": AES(текст), "hash": SHA-256(текст)}</code>, сервер перераховує хеш і порівнює <code>hmac.compare_digest</code>, розбіжність → <b>400</b>. <code>GET /api/sessions</code> — усі сесії valid/invalid. Час — <b>UTC</b>.</p>
+  </div>
+
+  <div class="card" id="l7-run"><h2>Запуск</h2>
+<pre><span class="c"># папка lab7-session-integrity, .venv як у лабі 6</span>
+cd server
+$env:SESSION_EXPIRES_IN_MINUTES = "0.1"     <span class="c"># 6 секунд для демо</span>
+uvicorn app.main:app --port 8000
+
+<span class="c"># друге вікно (з кореня)</span>
+python client/demo.py --wait 7</pre>
+  </div>
+
+  <div class="card" id="l7-show"><h2>Що показати (сценарій demo.py)</h2>
+    <ol class="steps">
+      <li>Повідомлення в новій сесії: «діє до …», SHA-256, «хеш відповіді збігся».</li>
+      <li>Пауза 7 с → <b>440</b> → нова сесія і повторне надсилання.
+        <div class="say">Перевірка сесії зроблена один раз — у залежності valid_session, вона виконується до тіла обробника.</div></li>
+      <li>Підміна хешу («transfer 100 UAH», хеш від «900») → <b>400 Data integrity check failed</b>.
+        <div class="say">Сервер не довіряє хешу з запиту — сам рахує SHA-256 від розшифрованого тексту і порівнює в постійному часі.</div></li>
+      <li><code>GET /api/sessions</code>: перша invalid, друга valid, UTC з Z; клієнт показує локальний час.</li>
+      <li>Журнал uvicorn: 201, 200, <b>440</b>, 400.</li>
+    </ol>
+  </div>
+
+  <div class="card" id="l7-th"><h2>Теорія простими словами</h2>
+    <p><b>SHA-256</b>: будь-які дані → 256 біт (64 hex). Незворотна, стійка до колізій, лавинний ефект. SHA-256("abc") = <code>ba7816bf…f20015ad</code> (FIPS 180-2, є в тестах).</p>
+    <p><b>440 Login Time-out</b> (з IIS) — «сесія протухла, створи нову»; відрізняється від 401 (немає автентифікації) і 404 (сесії нема).</p>
+    <p><b>Порядок перевірок:</b> valid_session (404/440) → розшифрувати (400) → порівняти хеш (400) → відповідь з власним hash і receivedAt.</p>
+    <p><b>UTC</b> — однозначний час без поясів і переходів; клієнт конвертує сам (<code>to_local()</code>).</p>
+    <p><b>compare_digest</b> — порівняння за постійний час, захист від timing-атаки.</p>
+    <p><b>Чесно:</b> SHA-256 без секрету — це перевірка цілісності, а не справжній підпис; захищений тим, що йде в AES-каналі. Розвиток — HMAC-SHA256 або RSA/ECDSA-підпис.</p>
+  </div>
+
+  <div class="card" id="l7-code"><h2>Де що в коді</h2>
+    <div class="tw"><table>
+      <tr><td><code>shared/securecrypto/hash_service.py</code></td><td>HashService: SHA-256, verify()</td></tr>
+      <tr><td><code>server/app/storage.py</code></td><td>Session, SessionStore (годинник передається параметром)</td></tr>
+      <tr><td><code>server/app/main.py</code></td><td>ExpiredIn, valid_session (440), перевірка хешу, GET /api/sessions</td></tr>
+      <tr><td><code>client/client.py</code>, <code>demo.py</code></td><td>одна сесія, обробка 440, перевірка хешу відповіді; демо</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card" id="l7-q"><h2>Питання</h2>
+    <details open><summary>1. Що таке хеш-функція? (контрольне)</summary><div>Перетворює дані довільної довжини на рядок фіксованої довжини. Криптографічна (SHA-256): детермінована, стійка до прообразу, другого прообразу, колізій, лавинний ефект. Для цілісності, паролів (з сіллю), підписів.</div></details>
+    <details><summary>2. Як створити цифровий підпис за допомогою хеш-функції? (контрольне)</summary><div>Хеш повідомлення шифрується <b>приватним ключем</b> відправника (RSA/ECDSA). Отримувач розшифровує публічним ключем і порівнює з власним хешем: збіг → дані цілі і саме від відправника. Симетричний варіант — HMAC. У мене SHA-256 у AES-каналі; розвиток — HMAC-SHA256 або RSA-підпис.</div></details>
+    <details><summary>Чому сесія не видаляється, а стає invalid?</summary><div>GET /api/sessions має показувати всі сесії, що були/є, зі станом.</div></details>
+    <details><summary>Як перевірити 440 у тестах без очікування?</summary><div>У SessionStore підставляється FakeClock і час «перемотується».</div></details>
+  </div>
+
+  <div class="card" id="l7-img"><h2>Скріншоти зі звіту</h2>
+    <div class="shots">
+      <figure><img src="img/n7_1.jpg" loading="lazy" alt=""><figcaption>Рис. 1 — Swagger UI ЛР7</figcaption></figure>
+      <figure><img src="img/n7_2.jpg" loading="lazy" alt=""><figcaption>Рис. 2 — GET /api/sessions</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ LAB 8 ============================ -->
+<section class="page" id="l8">
+  <h1>Лаба 8 · Інтеграція OpenID Connect у розподілену систему</h1>
+  <p class="lead">Мета: інтегрувати браузерний застосунок з провайдером ідентифікації через OIDC, перевіряти токени на сервері, аналізувати HTTP-обмін.</p>
+  <div class="toc"><a href="#l8-par">Одним абзацом</a><a href="#l8-run">Запуск</a><a href="#l8-show">Що показати</a><a href="#l8-th">Теорія</a><a href="#l8-kc">Keycloak</a><a href="#l8-code">Де що в коді</a><a href="#l8-q">Контрольні питання</a><a href="#l8-img">Скріншоти</a></div>
+
+  <div class="card" id="l8-par"><h2>Одним абзацом</h2>
+    <p>Система ЛР6–7 + <b>Keycloak 26.8.2</b> у Docker Compose (realm <code>oidc-lab</code> з файлу імпорту). Новий клієнт — <b>React 19 + Vite + TS</b>: реєстрація, вхід через <b>Authorization Code Flow + PKCE S256</b>, вихід. Шифрований обмін у браузері (Web Crypto API) з обробкою 440 і панеллю «HTTP-обмін із сервером». На API <b>усі /api/*</b> захищені <code>require_access_token</code>: підпис за JWKS, iss, aud = lab-api, exp, typ = Bearer → інакше <b>401</b>. Консоль — <b>client_credentials</b> (lab-console).</p>
+    <div class="warn">Порт 8080 зайнятий (Apache з EDB PEM), тому Keycloak на <b>8180</b> (<code>KEYCLOAK_PORT</code> у <code>.env</code>). SPA — <b>4200</b>, API — <b>8000</b>.</div>
+  </div>
+
+  <div class="card" id="l8-run"><h2>Запуск (порядок важливий)</h2>
+<pre><span class="c"># 0. Docker Desktop → "Engine running"</span>
+<span class="c"># 1. Keycloak (папка lab8-oidc)</span>
+docker compose up -d keycloak              <span class="c"># http://localhost:8180</span>
+
+<span class="c"># 2. API</span>
+cd server
+$env:KEYCLOAK_URL = "http://localhost:8180"
+$env:SESSION_EXPIRES_IN_MINUTES = "0.5"    <span class="c"># 30 с — щоб показати 440</span>
+uvicorn app.main:app --port 8000
+
+<span class="c"># 3. SPA</span>
+cd spa; npm run dev                        <span class="c"># http://localhost:4200</span>
+
+<span class="c"># 4. Консоль (client_credentials)</span>
+$env:LAB_CONSOLE_CLIENT_SECRET = "&lt;секрет: Keycloak → lab-console → Credentials&gt;"
+$env:KEYCLOAK_URL = "http://localhost:8180"
+python client/oidc_demo.py</pre>
+  </div>
+
+  <div class="card" id="l8-show"><h2>Що показати викладачу</h2>
+    <ol class="steps">
+      <li>Публічна сторінка SPA: «Зареєструватися», «Увійти».</li>
+      <li>Реєстрація → форма Keycloak → SPA на <code>/app</code> з ім'ям з <b>ID token</b>.
+        <div class="say">Пароль вводиться лише на сторінці Keycloak — SPA і API його не бачать.</div></li>
+      <li>DevTools → Network: <code>/auth</code> з <code>code_challenge</code>, S256 → 302 з <code>code</code> → <code>POST /token</code> з <code>code_verifier</code> → 200.</li>
+      <li>Надіслати повідомлення: записи #1–#3, шифротекст, SHA-256, розшифрована відповідь.</li>
+      <li>Почекати 30 с → <b>440</b> → нова сесія і повтор (access token ще дійсний).</li>
+      <li>Запит з ID token → 401 «Audience doesn't match»; без токена → 401.</li>
+      <li>Вийти → гість; «Увійти» знову показує форму.</li>
+      <li>Консоль: токен, <code>/api/me</code> → service-account-lab-console, неправильний секрет → 401.</li>
+    </ol>
+  </div>
+
+  <div class="card" id="l8-th"><h2>Теорія простими словами</h2>
+    <p><b>OAuth 2.0</b> — про доступ (access token). <b>OIDC</b> — поверх нього про особу (ID token, discovery).</p>
+    <div class="tw"><table>
+      <tr><td>SPA (lab-spa)</td><td>OIDC-клієнт: вхід, code → токени, Bearer до API</td></tr>
+      <tr><td>Keycloak</td><td>провайдер: форми, SSO-сесія, підписані токени, JWKS</td></tr>
+      <tr><td>Web API (lab-api)</td><td>ресурсний сервер: лише перевіряє access token</td></tr>
+    </table></div>
+    <h3>Code Flow + PKCE</h3>
+    <ol>
+      <li>SPA: випадковий <code>code_verifier</code>, <code>code_challenge = BASE64URL(SHA-256(verifier))</code>.</li>
+      <li>Браузер → <code>/auth?…&amp;code_challenge=…&amp;code_challenge_method=S256</code>.</li>
+      <li>Логін/пароль на Keycloak → 302 на <code>/app#code=…</code>.</li>
+      <li><code>POST /token</code> з code + code_verifier → ID, access, refresh token.</li>
+    </ol>
+    <p><b>Навіщо PKCE:</b> SPA не може зберігати секрет; перехоплений code без verifier марний.</p>
+    <p><b>JWT:</b> header (alg, kid) · payload (iss, sub, aud, exp, iat, azp, typ) · підпис. Access: aud = [lab-api, account], typ = Bearer. ID: aud = lab-spa, typ = ID.</p>
+    <p><b>Client credentials:</b> без користувача, POST /token з grant_type=client_credentials і HTTP Basic; токен від імені service-account-lab-console.</p>
+    <p><b>CORS preflight:</b> OPTIONS обробляє CORSMiddleware до перевірки токена → 200. x-rsa-id, x-session-id в expose_headers.</p>
+    <p><b>401</b> — немає/недійсний токен або ID token · <b>403</b> — є токен, немає прав (не використовую) · <b>440</b> — протухла криптосесія ЛР7, до OIDC не стосується.</p>
+  </div>
+
+  <div class="card" id="l8-kc"><h2>Налаштування Keycloak (realm-oidc-lab.json)</h2>
+    <div class="tw"><table>
+      <tr><th></th><th>lab-spa</th><th>lab-console</th></tr>
+      <tr><td>Тип</td><td>публічний</td><td>конфіденційний, Client ID and Secret</td></tr>
+      <tr><td>Flows</td><td>Standard flow On; Implicit, Direct access Off</td><td>Service account roles On</td></tr>
+      <tr><td>PKCE</td><td>S256</td><td>–</td></tr>
+      <tr><td>Redirect / Web origins</td><td>http://localhost:4200/* · http://localhost:4200</td><td>–</td></tr>
+      <tr><td>Audience mapper</td><td colspan="2">lab-api, Add to access token On</td></tr>
+    </table></div>
+    <p>Realm: User registration On, accessTokenLifespan 300 с. Пароль адміна — у <code>.env</code> (у .gitignore).</p>
+  </div>
+
+  <div class="card" id="l8-code"><h2>Де що в коді</h2>
+    <div class="tw"><table>
+      <tr><td><code>compose.yaml</code></td><td>Keycloak 26.8.2 + API</td></tr>
+      <tr><td><code>server/app/auth.py</code></td><td>TokenValidator, require_access_token</td></tr>
+      <tr><td><code>server/app/main.py</code></td><td>CORS, APIRouter з залежністю, GET /api/me</td></tr>
+      <tr><td><code>spa/src/keycloak.ts</code></td><td>check-sso, pkceMethod S256</td></tr>
+      <tr><td><code>spa/src/api.ts</code>, <code>httpLog.ts</code></td><td>Bearer (updateToken(30)), журнал, маскування</td></tr>
+      <tr><td><code>spa/src/crypto.ts</code>, <code>secureChannel.ts</code></td><td>Web Crypto, обробка 440</td></tr>
+      <tr><td><code>client/oidc_auth.py</code>, <code>oidc_demo.py</code></td><td>client_credentials, httpx.Auth</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card" id="l8-q"><h2>Контрольні питання</h2>
+    <details open><summary>1. За що відповідають SPA, Keycloak і Web API?</summary><div>SPA — ініціює вхід з code_challenge, міняє code на токени, показує ім'я з ID token, шле access token. Keycloak — форми, пароль, SSO-сесія, підписані токени, JWKS, discovery. API — паролів не бачить, перевіряє access token (підпис, iss, aud, exp).</div></details>
+    <details><summary>2. Для чого code_challenge і code_verifier?</summary><div>PKCE. У /auth іде лише code_challenge = BASE64URL(SHA-256(verifier)), method S256. Verifier — лише в POST /token. Keycloak хешує й порівнює — перехоплений code марний.</div></details>
+    <details><summary>3. Що дає ID token і чому aud access token = Web API?</summary><div>ID token — для клієнта (aud = lab-spa): факт входу і профіль. Access token — для API: aud = lab-api означає «видано саме для нього»; чужий токен або ID token не пройде (401 Audience doesn't match).</div></details>
+    <details><summary>4. Що перевіряє API перед обробкою?</summary><div>Authorization: Bearer; формат JWT і алгоритм; підпис ключем з JWKS за kid; iss; aud містить lab-api; exp, iat; typ = Bearer. Потім — правила ЛР6–7.</div></details>
+    <details><summary>5. Що завершується при виході і що спливає при 440?</summary><div>Вихід завершує SSO-сесію в Keycloak, SPA видаляє токени. 440 — це криптосесія ЛР7 на API; access token дійсний, повторний вхід не потрібен.</div></details>
+    <details><summary>6. Від чийого імені запит від SPA і від консолі?</summary><div>SPA — від користувача (azp = lab-spa). Консоль — від service-account-lab-console (azp = lab-console), без користувача; у /api/me serviceAccount = true.</div></details>
+  </div>
+
+  <div class="card" id="l8-img"><h2>Скріншоти зі звіту</h2>
+    <div class="shots">
+      <figure><img src="img/n8_1.jpg" loading="lazy" alt=""><figcaption>Рис. 1 — Публічна сторінка SPA</figcaption></figure>
+      <figure><img src="img/n8_2.jpg" loading="lazy" alt=""><figcaption>Рис. 2 — Самореєстрація Keycloak</figcaption></figure>
+      <figure><img src="img/n8_3.jpg" loading="lazy" alt=""><figcaption>Рис. 3 — Після входу: ім'я, aud</figcaption></figure>
+      <figure><img src="img/n8_4.jpg" loading="lazy" alt=""><figcaption>Рис. 4 — Гість після виходу</figcaption></figure>
+      <figure><img src="img/n8_5.jpg" loading="lazy" alt=""><figcaption>Рис. 5 — Форма входу після виходу</figcaption></figure>
+      <figure><img src="img/n8_6.jpg" loading="lazy" alt=""><figcaption>Рис. 6 — ID token замість access → 401</figcaption></figure>
+      <figure><img src="img/n8_7.jpg" loading="lazy" alt=""><figcaption>Рис. 7 — Надсилання повідомлення</figcaption></figure>
+      <figure><img src="img/n8_8.jpg" loading="lazy" alt=""><figcaption>Рис. 8 — 440, нова сесія, повтор</figcaption></figure>
+      <figure><img src="img/n8_9.jpg" loading="lazy" alt=""><figcaption>Рис. 9 — Повна послідовність у панелі</figcaption></figure>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="lightbox"><img alt=""><p></p></div>
+
+<script>
+const nav = document.getElementById('nav');
+function show(p){
+  if(!document.getElementById(p)) p='start';
+  document.querySelectorAll('section.page').forEach(s=>s.classList.toggle('on', s.id===p));
+  nav.querySelectorAll('button').forEach(b=>{
+    const on = b.dataset.p===p; b.classList.toggle('on', on);
+    if(on){ document.documentElement.style.setProperty('--acc', b.dataset.c);
+      nav.scrollLeft = b.offsetLeft - (nav.clientWidth - b.offsetWidth)/2; }
+  });
+  history.replaceState(null,'','#'+p); window.scrollTo(0,0);
+}
+nav.addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) show(b.dataset.p); });
+document.querySelectorAll('.toc a').forEach(a=>a.addEventListener('click', e=>{
+  e.preventDefault(); document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth', block:'start'});
+}));
+show((location.hash||'#start').slice(1).split('-')[0]);
+const lb = document.getElementById('lightbox');
+document.querySelectorAll('figure img').forEach(img=>img.addEventListener('click',()=>{
+  lb.querySelector('img').src = img.src;
+  lb.querySelector('p').textContent = img.closest('figure').querySelector('figcaption').textContent;
+  lb.style.display='flex';
+}));
+lb.addEventListener('click',()=>lb.style.display='none');
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') lb.style.display='none'; });
+</script>
+</body>
+</html>

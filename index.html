@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Захист лаб · Сікетін Д.С., КС-41</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
+  font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:#1d2330;background:#f6f7fb}
+.wrap{width:100%;max-width:980px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:0 0 8px;letter-spacing:-.02em}
+.sub{color:#5d6678;margin:0 0 32px;font-size:17px}
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+a.card{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid #e3e6ee;border-radius:18px;
+  padding:26px 26px 22px;box-shadow:0 1px 2px #0000000a;transition:transform .15s,box-shadow .15s,border-color .15s;position:relative;overflow:hidden}
+a.card::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--c)}
+a.card:hover,a.card:focus-visible{transform:translateY(-3px);box-shadow:0 10px 28px #0000001a;border-color:var(--c);outline:none}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff);padding:2px 10px;border-radius:999px}
+h2{font-size:24px;margin:12px 0 6px}
+p{margin:0 0 14px;color:#5d6678}
+ul{margin:0 0 18px;padding-left:18px;color:#3b4352;font-size:15px}
+.btn{display:inline-block;background:var(--c);color:#fff;font-weight:700;padding:10px 18px;border-radius:10px}
+footer{margin-top:28px;color:#8a93a3;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Захист лабораторних робіт</h1>
+  <p class="sub">Сікетін Дмитро, КС-41 · викладач Трусов М.А. · Обери предмет:</p>
+  <div class="grid">
+    <a class="card" href="merezhi/index.html" style="--c:#0f8b8d">
+      <span class="tag">Лаби 1–8</span>
+      <h2>Мережі</h2>
+      <p>Архітектура, адміністрування та безпека інформаційних мереж</p>
+      <ul>
+        <li>Packet Tracer, статика, резервний маршрут, OSPF</li>
+        <li>DHCP + DNS</li>
+        <li>RSA + AES, сесії + SHA-256, OpenID Connect</li>
+      </ul>
+      <span class="btn">Відкрити →</span>
+    </a>
+    <a class="card" href="cicd/index.html" style="--c:#2b5bd7">
+      <span class="tag">Лаби 1–5</span>
+      <h2>CI/CD</h2>
+      <p>Методи та технології забезпечення CI/CD</p>
+      <ul>
+        <li>Azure DevOps, GitHub Actions</li>
+        <li>Kubernetes: etcd і кворум</li>
+        <li>Helm chart, CRD + контролер бекапів</li>
+      </ul>
+      <span class="btn">Відкрити →</span>
+    </a>
+  </div>
+  <footer>Шпаргалки до захисту: теорія, запуск, сценарій показу, контрольні питання, скріншоти зі звітів.</footer>
+</div>
+</body>
+</html>
